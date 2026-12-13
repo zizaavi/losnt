@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lupa Kata Sandi - Losn't</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages/aksi.css">
+    <link rel="stylesheet" href="css/pages/legal.css">
+</head>
+<body data-layout-variant="publik">
+
+    <div data-layout="navbar"></div>
+
+    <main class="container legal-shell">
+        <article class="legal-card legal-card-sm">
+            <a href="login.html" class="legal-back">← Kembali ke Masuk</a>
+            <h1>Lupa Kata Sandi?</h1>
+            <p class="legal-lead">Losn't belum bisa mengirim tautan reset lewat email, jadi kata sandi direset oleh admin. Isi data di bawah, lalu kirim permintaannya lewat WhatsApp.</p>
+
+            <form id="formLupa" class="lupa-form">
+                <div class="f-group">
+                    <label for="lupaEmail">Email akun Losn't *</label>
+                    <input type="email" id="lupaEmail" class="f-control" placeholder="nama@kampus.ac.id" autocomplete="email" required>
+                </div>
+               <div class="f-group">
+                    <label for="lupaWa">No. WhatsApp terdaftar *</label>
+                    <input type="tel" id="lupaWa" class="f-control" placeholder="Contoh: 081234567890" inputmode="tel" minlength="8" maxlength="20" required>
+                    <small class="help-hint">Admin mencocokkan nomor ini dengan data profilmu. Kalau belum pernah mengisi nomor WhatsApp di profil, siapkan foto KTM atau bukti lain untuk ditunjukkan ke admin.</small>
+                </div>
+                <button type="submit" class="btn btn-ink btn-lg btn-full">Kirim Permintaan via WhatsApp</button>
+            </form>
+
+            <ol class="lupa-langkah">
+                <li>Admin memeriksa email dan NIM kamu.</li>
+                <li>Admin membuat kata sandi sementara dan mengirimkannya lewat WhatsApp.</li>
+                <li>Masuk dengan kata sandi sementara itu.</li>
+            </ol>
+            <p class="help-hint">Admin tidak akan pernah meminta kata sandi lamamu. Jangan berikan kata sandi kepada siapa pun.</p>
+            <p class="legal-foot">Lebih suka LINE? <a href="https://line.me/R/ti/p/@319wpvoi?oat_content=url&amp;ts=03141202">Hubungi admin lewat LINE</a>.</p>
+        </article>
+    </main>
+
+    <div data-layout="footer"></div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/bersama.js"></script>
+    <script src="js/pages/lupa-kata-sandi.js"></script>
+</body>
+</html>

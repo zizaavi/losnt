@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jelajah Barang - Losn't</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages/aksi.css">
+    <link rel="stylesheet" href="css/pages/jelajah.css">
+    <script src="js/auth-guard.js"></script>
+</head>
+<body data-nav="jelajah">
+
+    <div data-layout="navbar"></div>
+
+   <main class="container page-shell">
+
+        <section class="jb-hero" aria-labelledby="judul-jelajah">
+            <div>
+                <h1 id="judul-jelajah" class="figma-title">Jelajahi Barang <span>Hilang &amp; Temuan.</span></h1>
+                <p class="figma-subtitle">Cari dan saring seluruh laporan barang hilang, barang temuan, maupun barang yang sudah diklaim di seluruh area kampus.</p>
+                <div class="jb-hero-actions">
+                    <search class="jb-hero-search" aria-label="Cari barang">
+                        <input type="search" id="jSearch" placeholder="Cari nama barang, lokasi, atau deskripsi..." aria-label="Cari barang">
+                        <button type="button" class="jb-search-go" id="jSearchGo" aria-label="Lihat hasil pencarian">→</button>
+                    </search>
+                    <a href="hub-pilihan-laporan.html" class="btn btn-ink">Lapor Kehilangan</a>
+                </div>
+            </div>
+        </section>
+
+        <search class="filter-card" aria-label="Filter pencarian barang">
+            <div class="filter-grid-4">
+                <div>
+                    <label for="fStatus">Status</label>
+                    <select id="fStatus">
+                        <option value="semua">Semua</option>
+                        <option value="ditemukan">Ditemukan</option>
+                        <option value="hilang">Hilang</option>
+                        <option value="menunggu">Menunggu Verifikasi</option>
+                        <option value="diklaim">Sudah Selesai</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="fKategori">Kategori</label>
+                    <select id="fKategori">
+                        <option value="semua">Semua Kategori</option>
+                        <option value="Tumbler">Tumbler</option>
+                        <option value="Elektronik">Elektronik</option>
+                        <option value="Kunci">Kunci</option>
+                        <option value="KTM &amp; Dompet">KTM &amp; Dompet</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="fLokasi">Lokasi (Fakultas / Area)</label>
+                    <select id="fLokasi">
+                        <option value="semua">Semua Lokasi UPNVJ</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="fWaktu">Waktu Laporan</label>
+                    <select id="fWaktu">
+                        <option value="semua">Semua Waktu</option>
+                        <option value="minggu-ini">7 Hari Terakhir</option>
+                        <option value="bulan-ini">30 Hari Terakhir</option>
+                    </select>
+                </div>
+            </div>
+            <button type="button" class="btn btn-light btn-sm filter-reset" id="fReset" hidden>Hapus Semua Filter</button>
+        </search>
+
+        <div class="jb-section-head">
+            <h2>Laporan Terbaru di Kampus</h2>
+            <output id="countText" class="count-text" aria-live="polite">Memuat barang...</output>
+        </div>
+
+        <section class="items-grid-3" id="jelajahGrid" aria-label="Daftar barang" aria-busy="true"></section>
+    </main>
+    <div data-layout="footer"></div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/bersama.js"></script>
+    <script src="js/pages/jelajah-barang.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Lapor Temuan - Losn't</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages/aksi.css">
+    <script src="js/auth-guard.js"></script>
+    <script src="js/cek-profil.js"></script>
+</head>
+<body data-nav="laporanku">
+
+    <div data-layout="navbar"></div>
+
+    <main class="container page-shell">
+        <div class="form-container-md">
+            <a href="hub-pilihan-laporan.html" class="back-link" id="formBack">← Kembali ke Pilihan Laporan</a>
+            <h1 class="figma-title" id="formJudul">Form Lapor Temuan</h1>
+            <p class="figma-subtitle" id="formSub">Laporkan barang yang kamu temukan agar pemiliknya dapat mengajukan klaim dan memverifikasi kepemilikan dengan aman.</p>
+
+            <form class="figma-form-card" id="formTemuan" data-jenis="temuan">
+                <h2 class="section-divider-title">1. Informasi Umum (Publik)</h2>
+                <div id="formAlert" class="alert-box" role="alert" hidden></div>
+
+                <div class="f-grid-2">
+                    <div class="f-group">
+                        <label for="namaTemuan">Nama Barang *</label>
+                        <input type="text" id="namaTemuan" class="f-control" minlength="3" maxlength="150" placeholder="Contoh: Tumbler Stainless Hijau Sage" required>
+                    </div>
+                    <div class="f-group">
+                        <label for="kategoriTemuan">Kategori *</label>
+                        <select id="kategoriTemuan" class="f-control" required>
+                            <option value="">Pilih kategori...</option>
+                            <option>Elektronik</option>
+                            <option>Tumbler</option>
+                            <option>Kunci</option>
+                            <option value="KTM &amp; Dompet">KTM &amp; Dompet</option>
+                            <option>Lainnya</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="f-grid-3">
+                    <div class="f-group">
+                        <label for="fakultasTemuan">Fakultas / Area *</label>
+                        <select id="fakultasTemuan" class="f-control" required></select>
+                    </div>
+                    <div class="f-group">
+                        <label for="gedungTemuan">Gedung *</label>
+                        <select id="gedungTemuan" class="f-control" required></select>
+                    </div>
+                    <div class="f-group">
+                        <label for="areaTemuan">Area *</label>
+                        <select id="areaTemuan" class="f-control" required></select>
+                    </div>
+                </div>
+
+                <div class="f-grid-3">
+                    <div class="f-group">
+                        <label for="lokasiTemuan">Lokasi Ditemukan *</label>
+                        <input type="text" id="lokasiTemuan" class="f-control" maxlength="80" placeholder="Contoh: Ruang diskusi Lt. 3" required>
+                    </div>
+                    <div class="f-group">
+                        <label for="tanggalTemuan">Tanggal Ditemukan *</label>
+                        <input type="date" id="tanggalTemuan" class="f-control" required>
+                    </div>
+                    <div class="f-group">
+                        <label for="waktuTemuan">Waktu Ditemukan *</label>
+                        <input type="time" id="waktuTemuan" class="f-control" required>
+                    </div>
+                </div>
+
+                <div class="f-group">
+                    <div class="label-row">
+                        <label for="fotoTemuan">Foto Barang</label>
+                        <small class="label-note is-required" id="fotoNote">Wajib • JPG/PNG maks. 2 MB</small>
+                    </div>
+                    <label class="dropzone-figma dropzone-lg" for="fotoTemuan">
+                        <span class="ico-lg" aria-hidden="true">📷</span>
+                        <strong id="labelFotoTemuan">Unggah foto barang temuan</strong>
+                        <small class="muted">Hindari memfoto nomor identitas/KTM secara penuh demi privasi pemilik</small>
+                        <input type="file" id="fotoTemuan" accept="image/png,image/jpeg" required>
+                    </label>
+                    <img id="previewTemuan" class="preview-thumb" alt="Pratinjau foto temuan">
+                </div>
+
+                <div class="f-group">
+                    <label for="deskripsiTemuan">Deskripsi Umum *</label>
+                    <textarea id="deskripsiTemuan" class="f-control" rows="3" minlength="10" maxlength="2000" placeholder="Tuliskan kondisi barang secara umum tanpa membocorkan detail verifikasi..." required></textarea>
+                </div>
+
+                <div class="privat-blue-box">
+                    <h3>🔒 2. Verifikasi Pemilik</h3>
+                    <div class="f-group is-white">
+                        <label for="pertanyaanVerifikasi">Pertanyaan Verifikasi untuk Pengklaim *</label>
+                        <input type="text" id="pertanyaanVerifikasi" class="f-control" minlength="5" maxlength="255" placeholder="Contoh: Ada stiker apa di bagian bawah botol?" required>
+                        <small class="help-hint">Pertanyaan ini <strong>ditampilkan</strong> di form klaim. Jangan tulis jawabannya di sini.</small>
+                    </div>
+                    <div class="f-group is-white group-flush">
+                        <label for="ciriTemuan">Jawaban / Ciri Khusus (Privat) *</label>
+                        <textarea id="ciriTemuan" class="f-control" rows="2" minlength="3" maxlength="1000" placeholder="Contoh: Stiker kucing oranye, ada goresan dekat tutup" required></textarea>
+                        <small class="help-hint">Hanya kamu yang melihat ini. Dipakai untuk mencocokkan jawaban pengklaim.</small>
+                    </div>
+                </div>
+
+                <fieldset class="posko-green-box">
+                    <legend>Barang saat ini berada di:</legend>
+                    <label class="radio-row">
+                        <input type="radio" name="posisiTemuan" value="pegang">
+                        Masih saya pegang
+                    </label>
+                    <label class="radio-row">
+                        <input type="radio" name="posisiTemuan" value="posko" checked>
+                        Dititipkan di Posko Aman / Satpam / TU Fakultas
+                    </label>
+
+                    <div id="poskoSubGrid" class="f-grid-3 posko-sub">
+                        <div class="f-group is-white group-flush">
+                            <label for="namaPosko" class="label-sm">Nama / Lokasi Posko *</label>
+                            <input type="text" id="namaPosko" class="f-control" maxlength="100" placeholder="Contoh: Posko Satpam Gerbang Utama" required>
+                        </div>
+                        <div class="f-group is-white group-flush">
+                            <label for="poskoFakultas" class="label-sm">Fakultas</label>
+                            <select id="poskoFakultas" class="f-control">
+                                <option value="">(opsional)</option>
+                                <option>FIK</option>
+                                <option>FEB</option>
+                                <option>FH</option>
+                                <option>FISIP</option>
+                                <option>FT</option>
+                                <option>FK</option>
+                                <option>FIKES</option>
+                                <option>Area Umum</option>
+                            </select>
+                        </div>
+                        <div class="f-group is-white group-flush">
+                            <label for="poskoGedung" class="label-sm">Gedung</label>
+                            <input type="text" id="poskoGedung" class="f-control" maxlength="80" placeholder="(opsional)">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <div class="f-grid-2">
+                    <div class="f-group">
+                        <label for="waTemuan">Nomor WhatsApp *</label>
+                        <input type="tel" id="waTemuan" class="f-control" placeholder="0812-xxxx-xxxx" required>
+                        <small class="help-hint">Hanya ditunjukkan ke pengklaim setelah kamu menyetujui klaimnya.</small>
+                    </div>
+                    <div class="f-group">
+                        <label for="emailTemuan">Email</label>
+                        <input type="email" id="emailTemuan" class="f-control" placeholder="nama@mahasiswa.upnvj.ac.id">
+                    </div>
+                </div>
+
+                <div class="form-footer-btns">
+                    <a href="hub-pilihan-laporan.html" class="btn btn-light" id="formBatal">Batal</a>
+                    <button type="submit" class="btn btn-ink btn-lg" id="formKirim">Kirim Laporan Temuan →</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <div data-layout="footer"></div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/bersama.js"></script>
+    <script src="js/pages/form-laporan.js"></script>
+</body>
+</html>

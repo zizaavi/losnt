@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buat Laporan Baru - Losn't</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages/aksi.css">
+    <script src="js/auth-guard.js"></script>
+</head>
+<body data-nav="laporanku">
+
+    <div data-layout="navbar"></div>
+
+    <main class="container page-shell">
+        <div class="form-container-md">
+            <a href="beranda.html" class="back-link">← Kembali ke Beranda</a>
+            <h1 class="figma-title">Buat Laporan Baru</h1>
+            <p class="figma-subtitle">Pilih jenis laporan yang sesuai dengan kebutuhanmu. Setiap laporan yang dikirim akan langsung tercatat di halaman <strong>Laporanku</strong>.</p>
+
+            <div class="f-grid-2 hub-grid">
+                <article class="figma-form-card hub-card">
+                    <div>
+                        <mark class="badge-pill badge-lost hub-badge">KEHILANGAN BARANG</mark>
+                        <h2 class="hub-title">Lapor Barang Hilang</h2>
+                        <p class="hub-text">Kehilangan barang di sekitar area kampus? Buat laporan kehilangan lengkap dengan ciri khusus privat agar penemu mudah memverifikasi.</p>
+                    </div>
+                    <a href="form-lapor-kehilangan.html" class="btn btn-ink btn-lg btn-full">Isi Form Lapor Kehilangan →</a>
+                </article>
+
+                <article class="figma-form-card hub-card">
+                    <div>
+                        <mark class="badge-pill badge-found hub-badge">MENEMUKAN BARANG</mark>
+                        <h2 class="hub-title">Lapor Barang Temuan</h2>
+                        <p class="hub-text">Menemukan barang tertinggal di ruang kelas, kantin, atau perpustakaan? Laporkan dan titipkan ke Posko Aman kampus.</p>
+                    </div>
+                    <a href="form-lapor-temuan.html" class="btn btn-dark btn-lg btn-full">Isi Form Lapor Temuan →</a>
+                </article>
+            </div>
+        </div>
+    </main>
+
+    <div data-layout="footer"></div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/bersama.js"></script>
+</body>
+</html>

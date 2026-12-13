@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Lapor Kehilangan - Losn't</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages/aksi.css">
+    <script src="js/auth-guard.js"></script>
+    <script src="js/cek-profil.js"></script>
+</head>
+<body data-nav="laporanku">
+
+    <div data-layout="navbar"></div>
+
+    <main class="container page-shell">
+        <div class="form-container-md">
+            <a href="hub-pilihan-laporan.html" class="back-link" id="formBack">← Kembali ke Pilihan Laporan</a>
+            <h1 class="figma-title" id="formJudul">Form Lapor Kehilangan</h1>
+            <p class="figma-subtitle" id="formSub">Isi detail barang yang hilang. Informasi umum tampil di Jelajah Barang, sedangkan ciri khusus dan kontakmu tetap privat.</p>
+
+            <form class="figma-form-card" id="formKehilangan" data-jenis="hilang">
+                <h2 class="section-divider-title">1. Informasi Umum (Publik)</h2>
+                <div id="formAlert" class="alert-box" role="alert" hidden></div>
+
+                <div class="f-grid-2">
+                    <div class="f-group">
+                        <label for="namaBarang">Nama Barang *</label>
+                        <input type="text" id="namaBarang" class="f-control" minlength="3" maxlength="150" placeholder="Contoh: TWS Sony WF-1000XM4 Hitam" required>
+                    </div>
+                    <div class="f-group">
+                        <label for="kategoriBarang">Kategori *</label>
+                        <select id="kategoriBarang" class="f-control" required>
+                            <option value="">Pilih kategori...</option>
+                            <option>Elektronik</option>
+                            <option>Tumbler</option>
+                            <option>Kunci</option>
+                            <option value="KTM &amp; Dompet">KTM &amp; Dompet</option>
+                            <option>Lainnya</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="f-grid-3">
+                    <div class="f-group">
+                        <label for="fakultas">Fakultas / Area *</label>
+                        <select id="fakultas" class="f-control" required></select>
+                    </div>
+                    <div class="f-group">
+                        <label for="gedung">Gedung *</label>
+                        <select id="gedung" class="f-control" required></select>
+                    </div>
+                    <div class="f-group">
+                        <label for="area">Area *</label>
+                        <select id="area" class="f-control" required></select>
+                    </div>
+                </div>
+
+                <div class="f-grid-3">
+                    <div class="f-group">
+                        <label for="lokasiTerakhir">Lokasi Terakhir Terlihat *</label>
+                        <input type="text" id="lokasiTerakhir" class="f-control" maxlength="80" placeholder="Contoh: Meja baca dekat jendela" required>
+                    </div>
+                    <div class="f-group">
+                        <label for="tanggalHilang">Tanggal Kehilangan *</label>
+                        <input type="date" id="tanggalHilang" class="f-control" required>
+                    </div>
+                    <div class="f-group">
+                        <label for="waktuHilang">Perkiraan Waktu Kehilangan *</label>
+                        <input type="time" id="waktuHilang" class="f-control" required>
+                    </div>
+                </div>
+
+                <div class="f-group">
+                    <label for="deskripsiUmum">Deskripsi Umum *</label>
+                    <textarea id="deskripsiUmum" class="f-control" rows="3" minlength="10" maxlength="2000" placeholder="Jelaskan bentuk atau warna umum barang yang aman ditampilkan ke publik..." required></textarea>
+                </div>
+
+                <div class="f-group">
+                    <div class="label-row">
+                        <label for="fotoHilang">Foto Barang</label>
+                        <small class="label-note is-required" id="fotoNote">Wajib • JPG/PNG maks. 2 MB</small>
+                    </div>
+                    <label class="dropzone-figma" for="fotoHilang">
+                        <span><span aria-hidden="true">☁️</span> <strong id="labelFotoHilang">Pilih foto barang (PNG/JPG)</strong></span>
+                        <input type="file" id="fotoHilang" accept="image/png,image/jpeg" required>
+                    </label>
+                    <img id="previewHilang" class="preview-thumb" alt="Pratinjau foto barang">
+                </div>
+
+                <div class="privat-blue-box">
+                    <h3>🔒 2. Ciri Khusus &amp; Kontak (Privat untuk Verifikasi)</h3>
+
+                    <div class="f-group is-white">
+                        <label for="ciriKhusus">Ciri Khusus Barang *</label>
+                        <textarea id="ciriKhusus" class="f-control" rows="2" minlength="3" maxlength="1000" placeholder="Contoh: Ada goresan halus di bagian bawah, stiker kucing oranye, atau isi khusus yang hanya kamu ketahui..." required></textarea>
+                        <small class="help-hint">Tidak ditampilkan ke publik; dipakai untuk mencocokkan kalau ada yang menemukan.</small>
+                    </div>
+
+                    <div class="f-grid-2 grid-flush">
+                        <div class="f-group is-white group-flush">
+                            <label for="waHilang">Nomor WhatsApp *</label>
+                            <input type="tel" id="waHilang" class="f-control" placeholder="0812-xxxx-xxxx" required>
+                            <small class="help-hint">Hanya ditunjukkan ke penemu setelah kamu menyetujui konfirmasinya.</small>
+                        </div>
+                        <div class="f-group is-white group-flush">
+                            <label for="emailHilang">Email Kampus UPNVJ</label>
+                            <input type="email" id="emailHilang" class="f-control" placeholder="nama@mahasiswa.upnvj.ac.id">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-footer-btns">
+                    <a href="hub-pilihan-laporan.html" class="btn btn-light" id="formBatal">Batal</a>
+                    <button type="submit" class="btn btn-ink btn-lg" id="formKirim">Kirim Laporan Kehilangan →</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <div data-layout="footer"></div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/bersama.js"></script>
+    <script src="js/pages/form-laporan.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk - Losn't</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-card">
+
+        <aside class="auth-art" aria-labelledby="art-title">
+            <div class="art-img art-login">
+                <div class="art-text">
+                    <h2 id="art-title">Selamat Datang</h2>
+                    <p>Platform barang hilang &amp; temuan kampus. Laporkan, temukan, dan kembalikan bersama.</p>
+                </div>
+            </div>
+        </aside>
+
+        <section class="auth-form" aria-labelledby="auth-title">
+            <a href="index.html"><img src="img/logom.png" alt="Losn't" class="logo-img"></a>
+            <h1 id="auth-title">Masuk</h1>
+            <p class="sub">Silakan masuk menggunakan akun mahasiswa atau staf.</p>
+
+            <form id="authForm" data-next="beranda.html">
+                <div class="field">
+                    <label for="email">Email</label>
+                    <div class="input">
+                        <i class="ico ico-mail" aria-hidden="true"></i>
+                        <input id="email" name="email" type="email" autocomplete="email" placeholder="nama@kampus.ac.id" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="label-row">
+                        <label for="password">Kata Sandi</label>
+                        <a href="lupa-kata-sandi.html">Lupa kata sandi?</a>
+                    </div>
+                    <div class="input">
+                        <i class="ico ico-lock" aria-hidden="true"></i>
+                        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+                        <button type="button" class="toggle-pass" aria-label="Lihat kata sandi" aria-controls="password"><i class="ico ico-eye" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+
+                <div id="authAlert" class="auth-alert" role="alert" hidden></div>
+                <button type="submit" class="btn-main">Masuk →</button>
+            </form>
+
+            <p class="switch">Belum punya akun? <a href="register.html">Daftar</a></p>
+        </section>
+
+    </main>
+
+    <script src="js/auth.js" defer></script>
+</body>
+</html>

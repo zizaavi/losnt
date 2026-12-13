@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Losn't</title>
+    <!--
+        landing.html dulu adalah salinan index.html. Sekarang halaman ini hanya meneruskan
+        tautan lama (misalnya footer beranda.html: landing.html#kebijakan-privasi) ke halaman yang benar,
+        supaya beranda.html tidak perlu diubah.
+    -->
+    <script>
+        (function () {
+            var tujuan = {
+                "#kebijakan-privasi": "kebijakan-privasi.html",
+                "#syarat-layanan": "syarat-layanan.html"
+            };
+            var hash = window.location.hash;
+            window.location.replace(tujuan[hash] || "index.html" + hash);
+        })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=index.html"></noscript>
+</head>
+<body>
+    <p><a href="index.html">Lanjut ke halaman utama Losn't</a></p>
+</body>
+</html>

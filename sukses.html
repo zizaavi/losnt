@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Berhasil - Losn't</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages/aksi.css">
+    <link rel="stylesheet" href="css/pages/sukses.css">
+    <script src="js/auth-guard.js"></script>
+</head>
+<body data-nav="laporanku">
+
+    <div data-layout="navbar"></div>
+
+    <main class="container sukses-wrap">
+        <section class="sukses-card" id="suksesCard" aria-live="polite">
+            <div class="sukses-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+            </div>
+            <mark class="badge-pill badge-found" id="suksesBadge">Laporan Terkirim</mark>
+            <h1 class="sukses-title" id="suksesJudul">Laporan Berhasil Dikirim!</h1>
+            <p class="sukses-desc" id="suksesDesc"></p>
+            <dl class="sukses-summary" id="suksesRingkas"></dl>
+            <div class="sukses-actions" id="suksesAksi"></div>
+        </section>
+    </main>
+
+    <div data-layout="footer"></div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/bersama.js"></script>
+    <script src="js/sukses.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

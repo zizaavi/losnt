@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifikasi Pengambilan Barang - Losn't</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages/aksi.css">
+    <link rel="stylesheet" href="css/pages/pengambilan.css">
+    <script src="js/auth-guard.js"></script>
+</head>
+<body data-nav="laporanku">
+
+    <div data-layout="navbar"></div>
+
+    <main class="container page-shell pgb-shell">
+        <a href="profil-riwayat-laporanku.html#masuk" class="back-link">← Kembali ke Pengajuan Masuk</a>
+
+        <div class="pgb-head">
+            <div>
+                <h1 class="figma-title">Verifikasi Pengambilan Barang</h1>
+                <p class="figma-subtitle">Pastikan identitas penerima dan kelengkapan barang titipan sesuai sebelum menyelesaikan serah terima.</p>
+            </div>
+            <span class="pgb-pill" id="pgbPill">Tahap 4 dari 4 • Serah Terima Barang</span>
+        </div>
+
+        <p class="state-msg" id="pgbState" role="status">Memuat pengajuan...</p>
+
+        <div id="pgbMain" hidden>
+
+            <!-- Tahapan -->
+            <ol class="pgb-steps" id="pgbSteps" aria-label="Tahapan klaim">
+                <li class="is-done">
+                    <div class="pgb-track"><span class="pgb-dot" aria-hidden="true">✓</span><i class="pgb-line"></i></div>
+                    <small>TAHAP 1</small><strong>Klaim Diajukan</strong>
+                </li>
+                <li class="is-done">
+                    <div class="pgb-track"><span class="pgb-dot" aria-hidden="true">✓</span><i class="pgb-line"></i></div>
+                    <small>TAHAP 2</small><strong>Sedang Diverifikasi</strong>
+                </li>
+                <li class="is-done">
+                    <div class="pgb-track"><span class="pgb-dot" aria-hidden="true">✓</span><i class="pgb-line"></i></div>
+                    <small>TAHAP 3</small><strong>Klaim Disetujui</strong>
+                </li>
+                <li class="is-active" id="pgbStep4">
+                    <div class="pgb-track"><span class="pgb-dot" id="pgbDot4" aria-hidden="true">🏷️</span></div>
+                    <small id="pgbStep4Label">TAHAP 4 • AKTIF</small><strong>Pengambilan Barang</strong>
+                </li>
+            </ol>
+
+            <!-- Ringkasan barang -->
+            <section class="pgb-card pgb-item" aria-label="Barang yang diambil">
+                <div class="pgb-item-top">
+                    <span class="pgb-chip is-blue" id="pgbKode">#LSN-0000-000</span>
+                    <span class="pgb-chip is-green" id="pgbStatusChip">Siap Diambil</span>
+                </div>
+                <div class="pgb-item-body">
+                    <img id="pgbThumb" class="pgb-thumb" src="" alt="">
+                    <div class="pgb-item-info">
+                        <span class="pgb-chip is-peach" id="pgbKategori">Barang Temuan</span>
+                        <h2 id="pgbJudul">Nama barang</h2>
+                        <p class="pgb-loc"><span aria-hidden="true">📍</span> <span id="pgbPosko">Posko Aman</span></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Informasi pengambil -->
+            <section class="pgb-card" aria-labelledby="pgbInfoJudul">
+                <h2 class="pgb-card-title" id="pgbInfoJudul"><span class="pgb-ico" aria-hidden="true">👤</span> Informasi Pengambil Barang</h2>
+                <div class="pgb-tiles">
+                    <div class="pgb-tile"><small>Nama Lengkap</small><strong id="pgbNama">-</strong></div>
+                    <div class="pgb-tile is-green"><small>Email</small><strong id="pgbEmail">-</strong></div>
+                    <div class="pgb-tile is-blue"><small>Nomor WhatsApp</small><strong id="pgbWa">-</strong></div>
+                    <div class="pgb-tile"><small>Waktu Pengambilan</small><strong id="pgbWaktu">-</strong></div>
+                </div>
+            </section>
+
+            <!-- Form konfirmasi -->
+            <section class="pgb-card pgb-confirm" id="pgbForm" aria-labelledby="pgbFormJudul">
+                <div class="pgb-tape" aria-hidden="true"></div>
+                <div class="pgb-confirm-head">
+                    <div>
+                        <h2 id="pgbFormJudul">Konfirmasi Penyerahan Barang</h2>
+                        <p>Lengkapi verifikasi di bawah ini untuk menyelesaikan serah terima.</p>
+                    </div>
+                    <span class="pgb-shield" aria-hidden="true">🛡️</span>
+                </div>
+
+                <div class="f-group">
+                    <span class="pgb-label">Foto Bukti Serah Terima</span>
+                    <label class="dropzone-figma pgb-drop" for="pgbFoto" id="pgbDrop">
+                        <span class="pgb-drop-icon" aria-hidden="true">📷</span>
+                        <strong id="pgbDropTeks">Ambil atau unggah foto penyerahan barang bersama penerima</strong>
+                        <small class="pgb-drop-hint">Format JPG atau PNG, maksimal 2 MB</small>
+                        <img id="pgbPreview" class="pgb-preview" alt="Pratinjau foto bukti serah terima" hidden>
+                        <span class="pgb-drop-btn" id="pgbDropBtn">Unggah Foto Bukti Serah Terima</span>
+                        <input type="file" id="pgbFoto" accept="image/png,image/jpeg">
+                    </label>
+                </div>
+
+                <div class="f-group">
+                    <label for="pgbCatatan">Catatan Tambahan Petugas / Penemu <small>(Opsional)</small></label>
+                    <textarea id="pgbCatatan" class="f-control" rows="3" maxlength="255" placeholder="Barang diterima dalam kondisi baik dan lengkap"></textarea>
+                </div>
+
+                <label class="pgb-check" for="pgbCek">
+                    <input type="checkbox" id="pgbCek">
+                    <span>Saya menyatakan bahwa barang titipan telah diperiksa dan diserahkan langsung kepada pemilik yang sah.</span>
+                </label>
+
+                <div class="pgb-actions">
+                    <button type="button" class="btn btn-dark btn-lg" id="pgbSelesaiBtn" disabled>Selesaikan &amp; Tandai Sudah Diambil ✓</button>
+                    <a href="#" class="btn btn-light btn-lg" id="pgbKendala" target="_blank" rel="noopener">Laporkan Kendala</a>
+                </div>
+                <small class="help-hint pgb-hint" id="pgbHint" aria-live="polite"></small>
+            </section>
+
+            <!-- Hasil setelah selesai -->
+            <section class="pgb-card pgb-selesai" id="pgbSelesai" hidden aria-live="polite">
+                <span class="pgb-selesai-ico" aria-hidden="true">✓</span>
+                <h2>Serah Terima Selesai</h2>
+                <p>Barang sudah ditandai diambil oleh pemiliknya. Kasus ini ditutup.</p>
+                <p class="pgb-selesai-catatan" id="pgbSelesaiCatatan" hidden></p>
+                <img id="pgbSelesaiFoto" class="pgb-selesai-foto" alt="Foto bukti serah terima" hidden>
+                <dl class="pgb-selesai-info">
+                    <div><dt>Kode Barang</dt><dd id="pgbSelesaiKode">-</dd></div>
+                    <div><dt>Waktu Serah Terima</dt><dd id="pgbSelesaiWaktu">-</dd></div>
+                </dl>
+                <a href="profil-riwayat-laporanku.html#masuk" class="btn btn-ink btn-sm">Kembali ke Laporanku</a>
+            </section>
+        </div>
+    </main>
+
+    <div data-layout="footer"></div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/bersama.js"></script>
+    <script src="js/pages/verifikasi-pengambilan.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Losn't</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/auth.css?v=2">
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-card">
+
+        <aside class="auth-art framed" aria-hidden="true">
+            <div class="art-img art-register"></div>
+        </aside>
+
+        <section class="auth-form" aria-labelledby="auth-title">
+            <h1 id="auth-title">Register</h1>
+            <p class="sub">Silakan buat akun menggunakan email mahasiswa.</p>
+
+            <form id="authForm" class="filled" data-next="beranda.html">
+                <div class="field">
+                    <label for="nama">Nama Lengkap</label>
+                    <div class="input">
+                        <i class="ico ico-user" aria-hidden="true"></i>
+                        <input id="nama" name="name" type="text" autocomplete="name" placeholder="Masukkan nama lengkap" minlength="2" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="email">Email</label>
+                    <div class="input">
+                        <i class="ico ico-mail" aria-hidden="true"></i>
+                        <input id="email" name="email" type="email" autocomplete="email" placeholder="nama@kampus.ac.id" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="phone">No. WhatsApp</label>
+                    <div class="input">
+                        <i class="ico ico-phone" aria-hidden="true"></i>
+                        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx" maxlength="20" required>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="campus_area">Area Kampus</label>
+                    <div class="input">
+                        <i class="ico ico-pin" aria-hidden="true"></i>
+                        <select id="campus_area" name="campus_area" required>
+                            <option value="" disabled selected>Pilih area kampus</option>
+                            <option value="Kampus Pondok Labu">Kampus Pondok Labu</option>
+                            <option value="Kampus Limo">Kampus Limo</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="password">Kata Sandi</label>
+                    <div class="input">
+                        <i class="ico ico-lock" aria-hidden="true"></i>
+                        <input id="password" name="password" type="password" autocomplete="new-password" placeholder="••••••••" minlength="8" required>
+                        <button type="button" class="toggle-pass" aria-label="Lihat kata sandi" aria-controls="password"><i class="ico ico-eye" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="confirm">Konfirmasi Kata Sandi</label>
+                    <div class="input">
+                        <i class="ico ico-lock" aria-hidden="true"></i>
+                        <input id="confirm" name="confirm_password" type="password" autocomplete="new-password" placeholder="••••••••" minlength="8" required>
+                        <button type="button" class="toggle-pass" aria-label="Lihat kata sandi" aria-controls="confirm"><i class="ico ico-eye" aria-hidden="true"></i></button>
+                    </div>
+                </div>
+
+                <div id="authAlert" class="auth-alert" role="alert" hidden></div>
+                <button type="submit" class="btn-main">Daftar →</button>
+            </form>
+
+            <p class="switch">Sudah punya akun? <a href="login.html">Masuk</a></p>
+        </section>
+
+    </main>
+
+    <script src="js/auth.js?v=2" defer></script>
+</body>
+</html>

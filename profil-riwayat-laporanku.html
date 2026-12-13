@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil & Laporanku - Losn't</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages/aksi.css">
+    <link rel="stylesheet" href="css/pages/profile.css">
+    <script src="js/auth-guard.js"></script>
+</head>
+<body data-nav="laporanku">
+
+    <div data-layout="navbar"></div>
+
+    <main class="container pf-shell">
+
+        <section class="pf-card" aria-labelledby="heading-profil">
+            <div class="pf-cover" aria-hidden="true"></div>
+            <div class="pf-head">
+                <div class="pf-avatar" id="profileAvatar" aria-hidden="true">?</div>
+                <div class="pf-who">
+                    <div class="pf-name-row">
+                        <h1 id="heading-profil">Memuat...</h1>
+                        <mark class="badge-pill badge-wait" id="profileBadge">Profil belum lengkap</mark>
+                    </div>
+                </div>
+                <div class="pf-actions">
+                    <a href="edit-profil.html" class="btn btn-dark btn-sm">Edit Profil</a>
+                    <a href="login.html" id="logoutBtn" class="btn btn-danger btn-sm">Logout</a>
+                </div>
+            </div>
+
+            <ul class="pf-stats" aria-label="Ringkasan aktivitas">
+                <li><span class="pf-stat-ico"><i class="pf-i pf-i-doc" aria-hidden="true"></i></span><div><strong id="statTotal">0</strong><small>Total Laporan</small></div></li>
+                <li><span class="pf-stat-ico"><i class="pf-i pf-i-box" aria-hidden="true"></i></span><div><strong id="statKembali">0</strong><small>Kasus Selesai</small></div></li>
+                <li><span class="pf-stat-ico"><i class="pf-i pf-i-inbox" aria-hidden="true"></i></span><div><strong id="statVerif">0</strong><small>Perlu Diverifikasi</small></div></li>
+            </ul>
+
+            <dl class="pf-meta">
+                <div><dt><i class="pf-i pf-i-mail" aria-hidden="true"></i>Email</dt><dd id="profileEmail">Belum diisi</dd></div>
+                <div><dt><i class="pf-i pf-i-wa" aria-hidden="true"></i>No. WhatsApp</dt><dd id="profileWa">Belum diisi</dd></div>
+                <div><dt><i class="pf-i pf-i-pin" aria-hidden="true"></i>Area Kampus</dt><dd id="profileKampus">Belum diisi</dd></div>
+            </dl>
+        </section>
+
+        <section class="pf-reports" aria-label="Laporan dan pengajuan">
+            <div class="pf-tabs-row">
+                <div class="pf-tabs" role="tablist">
+                    <button type="button" role="tab" class="pf-tab is-active" id="tab-laporan" data-panel="panel-laporan" aria-selected="true" aria-controls="panel-laporan">Riwayat Laporanku <output id="report-count" class="pf-count">0</output></button>
+                    <button type="button" role="tab" class="pf-tab" id="tab-masuk" data-panel="panel-masuk" aria-selected="false" aria-controls="panel-masuk">Pengajuan Masuk <output id="count-masuk" class="pf-count">0</output></button>
+                    <button type="button" role="tab" class="pf-tab" id="tab-saya" data-panel="panel-saya" aria-selected="false" aria-controls="panel-saya">Pengajuan Saya <output id="count-saya" class="pf-count">0</output></button>
+                </div>
+                <a href="hub-pilihan-laporan.html" class="btn btn-ink btn-sm">+ Buat Laporan Baru</a>
+            </div>
+
+            <div id="panel-laporan" role="tabpanel" aria-labelledby="tab-laporan">
+                <div id="myReportsContainer" class="pf-grid"><p class="state-msg grid-full">Memuat laporan...</p></div>
+            </div>
+            <div id="panel-masuk" role="tabpanel" aria-labelledby="tab-masuk" hidden>
+                <p class="pf-panel-hint">Pengajuan dari orang lain untuk laporanmu. Periksa kecocokannya sebelum menyetujui.</p>
+                <div id="klaimMasuk" class="pf-grid"></div>
+            </div>
+            <div id="panel-saya" role="tabpanel" aria-labelledby="tab-saya" hidden>
+                <p class="pf-panel-hint">Klaim dan konfirmasi penemuan yang kamu kirim untuk laporan orang lain.</p>
+                <div id="klaimSaya" class="pf-grid"></div>
+            </div>
+        </section>
+    </main>
+
+    <dialog class="losnt-modal" id="deleteReportDialog" aria-labelledby="hapusJudul">
+        <h3 id="hapusJudul">Hapus laporan ini?</h3>
+        <p>Laporan yang dihapus ditarik dari Jelajah Barang, beserta fotonya. Tindakan ini tidak bisa dibatalkan.</p>
+        <div class="modal-actions">
+            <button type="button" class="btn btn-light btn-sm" id="btnCancelDelete">Batal</button>
+            <button type="button" class="btn btn-danger btn-sm" id="btnConfirmDelete">Ya, Hapus</button>
+        </div>
+    </dialog>
+
+    <div data-layout="footer"></div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/bersama.js"></script>
+    <script src="js/profil.js"></script>
+</body>
+</html>

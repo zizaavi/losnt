@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfirmasi Penemuan Barang - Losn't</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages/aksi.css">
+    <script src="js/auth-guard.js"></script>
+    <script src="js/cek-profil.js"></script>
+</head>
+<body data-nav="jelajah">
+
+    <div data-layout="navbar"></div>
+
+    <main class="container page-shell">
+        <div class="form-container-md">
+            <a href="jelajah-barang.html" id="backToDetail" class="back-link">← Kembali ke Detail Barang</a>
+            <h1 class="figma-title">Laporkan Barang yang Ditemukan</h1>
+            <p class="figma-subtitle">Kamu menemukan barang yang sedang dilaporkan hilang. Isi informasi berikut agar pemiliknya bisa memeriksa dan menghubungimu.</p>
+
+            <p class="state-msg" id="konfState" role="status" hidden></p>
+
+            <div id="konfIsi">
+                <article class="sidebar-card item-mini item-mini-peach">
+                    <div class="item-mini-img item-mini-img-lg" id="kImg"></div>
+                    <div>
+                        <div class="detail-badges">
+                            <mark class="badge-pill badge-cat" id="kCat">-</mark>
+                            <mark class="badge-pill badge-lost">HILANG</mark>
+                            <small class="code-text" id="kCode">#</small>
+                        </div>
+                        <h2 class="item-mini-title" id="kTitle">Memuat...</h2>
+                        <p class="item-mini-meta" id="kMeta"></p>
+                    </div>
+                </article>
+
+                <form class="figma-form-card" id="formKonfirmasi">
+                    <h2 class="section-divider-title">Informasi Penemuan</h2>
+                    <div id="konfAlert" class="alert-box" role="alert" hidden></div>
+
+                    <div class="f-grid-3">
+                        <div class="f-group">
+                            <label for="kFakultas">Fakultas / Area *</label>
+                            <select id="kFakultas" class="f-control" required></select>
+                        </div>
+                        <div class="f-group">
+                            <label for="kGedung">Gedung *</label>
+                            <select id="kGedung" class="f-control" required></select>
+                        </div>
+                        <div class="f-group">
+                            <label for="kArea">Area *</label>
+                            <select id="kArea" class="f-control" required></select>
+                        </div>
+                    </div>
+
+                    <div class="f-grid-2">
+                        <div class="f-group">
+                            <label for="kTanggal">Tanggal Ditemukan *</label>
+                            <input type="date" id="kTanggal" class="f-control" required>
+                        </div>
+                        <div class="f-group">
+                            <label for="kWaktu">Waktu Ditemukan *</label>
+                            <input type="time" id="kWaktu" class="f-control" required>
+                        </div>
+                    </div>
+
+                    <div class="f-group">
+                        <div class="label-row">
+                            <label for="kFoto">Foto Barang *</label>
+                            <small class="label-note is-required">Wajib • JPG/PNG maks. 2 MB</small>
+                        </div>
+                        <label class="dropzone-figma dropzone-lg" for="kFoto">
+                            <span class="ico-lg" aria-hidden="true">📷</span>
+                            <strong id="kFotoLabel">Unggah Foto Barang yang Ditemukan</strong>
+                            <small class="muted">Foto ditunjukkan ke pemilik untuk membantu verifikasi.</small>
+                            <input type="file" id="kFoto" accept="image/png,image/jpeg" required>
+                        </label>
+                        <img id="kFotoPreview" class="preview-thumb" alt="Pratinjau foto barang">
+                    </div>
+
+                    <div class="f-group">
+                        <label for="kKondisi">Kondisi Barang Saat Ditemukan *</label>
+                        <textarea id="kKondisi" class="f-control" rows="3" minlength="3" maxlength="1000" placeholder="Jelaskan kondisi fisik barang saat ditemukan (misal: menyala normal, ada casing hitam, sedikit tergores)..." required></textarea>
+                    </div>
+
+                    <fieldset class="posko-green-box">
+                        <legend>Barang saat ini berada di:</legend>
+                        <label class="radio-row">
+                            <input type="radio" name="kPosisi" value="pegang">
+                            Masih saya pegang
+                        </label>
+                        <label class="radio-row">
+                            <input type="radio" name="kPosisi" value="posko" checked>
+                            Dititipkan di Posko Aman / Satpam / TU Fakultas
+                        </label>
+
+                        <div id="kPoskoWrap" class="f-group is-white posko-sub">
+                            <label for="kLokasiPenitipan" class="label-sm">Lokasi Penitipan *</label>
+                            <input type="text" id="kLokasiPenitipan" class="f-control" maxlength="120" placeholder="Contoh: Meja Layanan Perpustakaan UPNVJ Lt. 1" required>
+                        </div>
+                    </fieldset>
+
+                    <div class="f-grid-2">
+                        <div class="f-group">
+                            <label for="kWa">Nomor WhatsApp *</label>
+                            <input type="tel" id="kWa" class="f-control" placeholder="0812-xxxx-xxxx" required>
+                            <small class="help-hint">Hanya ditunjukkan ke pemilik barang, tidak tampil di halaman publik.</small>
+                        </div>
+                        <div class="f-group">
+                            <label for="kEmail">Email</label>
+                            <input type="email" id="kEmail" class="f-control" placeholder="nama@mahasiswa.upnvj.ac.id">
+                        </div>
+                    </div>
+
+                    <div class="form-footer-btns">
+                        <a href="jelajah-barang.html" id="cancelKonfirmasi" class="btn btn-light">Batal</a>
+                        <button type="submit" class="btn btn-ink btn-lg" id="kirimKonfirmasi">Laporkan Penemuan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <div data-layout="footer"></div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/bersama.js"></script>
+    <script src="js/pages/konfirmasi-penemuan-barang.js"></script>
+</body>
+</html>

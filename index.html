@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Losn't - Hilang? Temukan lagi</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages/landing.css?v=2">
+</head>
+
+<body>
+
+  <header class="navbar">
+    <a href="#home" class="brand"><img src="img/logom.png" alt="Losn't"></a>
+    <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav class="nav" id="menu" aria-label="Menu utama">
+        <a href="#fitur">Solusi</a>
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-right">
+        <a href="login.html" class="btn btn-light btn-sm" data-guest-only>Masuk</a>
+        <a href="register.html" class="btn btn-dark btn-sm" data-guest-only>Daftar</a>
+        <a href="profil-riwayat-laporanku.html" class="avatar" data-user-avatar hidden>?</a>
+    </div>
+</header>
+
+    <main>
+
+     <section id="home" class="hero">
+    <div class="hero-card">
+        <mark class="lp-chip">Papan hilang &amp; temuan kampus UPNVJ</mark>
+        <h1>Hilang? Temukan lagi.</h1>
+        <p class="lp-lead">Laporkan barang hilang atau temuanmu, lalu biarkan Magpie mencocokkannya.</p>
+        <search>
+            <form class="lp-search" id="searchForm">
+                <input type="search" placeholder="Ketik barang: dompet, kunci, laptop..." aria-label="Cari barang">
+                <button type="submit" class="btn btn-dark btn-sm">Cari</button>
+            </form>
+        </search>
+    </div>
+</section>
+
+        <section id="masalah" class="lp-section container lp-split">
+            <div>
+                <span class="lp-eyebrow">Masalahnya</span>
+                <h2>Info barang hilang sering tenggelam di grup chat.</h2>
+                <p class="lp-text">Satu pesan "ada yang lihat dompet?" cepat tertimbun puluhan obrolan lain. Pemilik bingung harus mencari ke mana, penemu bingung harus melapor ke siapa.</p>
+            </div>
+            <div class="lp-mini-cards">
+                <article class="lp-mini">
+                    <strong>Cepat tertimbun</strong>
+                    <p>Pesan terkirim di banyak grup, lalu hilang dari layar dalam hitungan menit.</p>
+                </article>
+                <article class="lp-mini">
+                    <strong>Sulit dipastikan</strong>
+                    <p>Tanpa ciri khusus, siapa pun bisa mengaku sebagai pemilik barang.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="fitur" class="lp-section container">
+            <div class="lp-wide">
+                <div>
+                    <h2>Satu papan terpusat untuk seluruh kampus.</h2>
+                    <p class="lp-text">Semua laporan hilang dan temuan terkumpul di satu tempat. Cari berdasarkan kategori, fakultas, status, atau waktu, tanpa perlu membuka lima grup sekaligus.</p>
+                    <div class="lp-chips">
+                        <mark class="lp-tag">Pencarian &amp; filter</mark>
+                        <mark class="lp-tag">Posko aman kampus</mark>
+                    </div>
+                </div>
+                <img src="img/landing_page.jpeg" alt="Ilustrasi sekelompok burung magpie yang berkumpul">
+            </div>
+        </section>
+
+        <section id="cara-kerja" class="lp-section container">
+            <h2 class="lp-center">Alur sederhana, aman untuk kedua pihak.</h2>
+            <div class="lp-flow">
+                <article class="lp-flow-card is-lost">
+                    <h3>Aku kehilangan barang</h3>
+                    <ol class="lp-steps">
+                        <li>Buat laporan kehilangan lengkap dengan foto dan ciri barang.</li>
+                        <li>Cari barangmu di Jelajah Barang, lengkap dengan filter kategori dan fakultas.</li>
+                        <li>Ajukan klaim dengan menyebutkan ciri khusus yang hanya pemiliknya tahu.</li>
+                        <li>Pembuat laporan mencocokkan ciri, lalu menyetujui atau menolak.</li>
+                        <li>Ambil barang di posko dengan foto serah terima.</li>
+                    </ol>
+                </article>
+                <article class="lp-flow-card is-found">
+                    <h3>Aku menemukan barang</h3>
+                    <ol class="lp-steps">
+                        <li>Buat laporan temuan dengan foto dan lokasi ditemukan.</li>
+                        <li>Tulis pertanyaan verifikasi untuk publik, simpan jawabannya secara privat.</li>
+                        <li>Titipkan di posko aman, atau pegang sendiri sampai pemiliknya muncul.</li>
+                        <li>Periksa pengajuan yang masuk dan cocokkan dengan jawaban rahasiamu.</li>
+                        <li>Setujui pengajuan yang cocok, lalu serahkan barang dengan foto serah terima.</li>
+                    </ol>
+                </article>
+            </div>
+        </section>
+
+        <section id="keamanan" class="lp-section container">
+            <h2 class="lp-center">Dirancang agar jujur, privat, dan bebas drama.</h2>
+            <div class="lp-values">
+                <article class="lp-value is-blue">
+                    <span class="lp-value-ico" aria-hidden="true">🔒</span>
+                    <h3>Ciri khusus tetap privat</h3>
+                    <p>Jawaban verifikasi hanya terlihat oleh pembuat laporan.</p>
+                </article>
+                <article class="lp-value is-green">
+                    <span class="lp-value-ico" aria-hidden="true">🤝</span>
+                    <h3>Kontak dibuka belakangan</h3>
+                    <p>WhatsApp dan email baru dibagikan setelah pengajuan disetujui, bukan sebelumnya.</p>
+                </article>
+                <article class="lp-value is-peach">
+                    <span class="lp-value-ico" aria-hidden="true">🎫</span>
+                    <h3>Serah terima yang pasti</h3>
+                    <p>Barang di posko diambil dengan foto serah terima sebagai bukti.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="faq" class="lp-section container">
+            <h2 class="lp-center">Pertanyaan yang sering muncul</h2>
+            <div class="lp-faq">
+                <details class="lp-faq-item">
+                    <summary>Bagaimana cara melapor barang yang hilang?</summary>
+                    <p>Daftar atau masuk, lengkapi nomor WhatsApp dan area kampus di profil, lalu isi form Lapor Kehilangan dengan foto dan ciri barangmu. Laporan langsung tampil di Jelajah Barang.</p>
+                </details>
+                <details class="lp-faq-item">
+                    <summary>Apakah data pribadiku aman?</summary>
+                    <p>Nomor WhatsApp dan email baru dibagikan setelah pengajuan disetujui, dan jawaban verifikasi tidak pernah ditampilkan ke publik.</a></p>
+                </details>
+                <details class="lp-faq-item">
+                    <summary>Apakah gratis? Siapa saja yang bisa memakai?</summary>
+                    <p>Losn't gratis dipakai. Saat ini cakupan lokasinya lingkungan kampus UPNVJ, jadi laporan dan posko yang tersedia berada di area tersebut.</p>
+                </details>
+                <details class="lp-faq-item">
+                    <summary>Bagaimana kalau barangku ditemukan orang lain?</summary>
+                    <p>Penemu mengirim konfirmasi penemuan lewat laporan barangmu. Kamu memeriksanya, dan kalau cocok, kalian bertemu atau barang diambil di posko yang udah disepakatin.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- AJAKAN MASUK / DAFTAR (kertas dengan selotip, gaya .paper dari css/components/cards.css) -->
+        <section id="mulai" class="lp-section container" aria-labelledby="judul-mulai">
+            <article class="paper lp-cta">
+                <span class="lp-eyebrow">Mulai sekarang</span>
+                <h2 id="judul-mulai">Kehilangan atau menemukan barang hari ini?</h2>
+                <p class="lp-text">Masuk untuk melapor, mencari, dan mengajukan klaim. Belum punya akun? Daftar gratis, cukup nama, email, dan nomor WhatsApp.</p>
+                <div class="lp-cta-actions">
+                    <a href="register.html" class="btn btn-ink" data-guest-only>Daftar Sekarang</a>
+                    <a href="login.html" class="btn btn-light" data-guest-only>Masuk</a>
+                    <a href="beranda.html" class="btn btn-ink" data-user-only hidden>Buka Beranda →</a>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+  <footer class="footer">
+        <div class="footer-top container">
+            <div class="footer-col">
+                <img src="img/logom.png" alt="Losn't" class="footer-logo">
+                <p>Platform kampus untuk membantu barang hilang menemukan jalan pulang.</p>
+                <h3>Hubungi Kami</h3>
+                <address>
+                    <p><span aria-hidden="true">📞</span> <a href="https://wa.me/6289682256314">(+62) 896-8225-6314</a></p>
+                    <p><span aria-hidden="true">✉️</span> <a href="https://line.me/R/ti/p/@319wpvoi?oat_content=url&ts=03141202">line admin</a></p>
+                </address>
+            </div>
+            <nav class="footer-col" aria-label="Menu footer">
+                <h3>Menu</h3>
+                <a href="beranda.html">Beranda</a>
+                <a href="jelajah-barang.html">Jelajahi Barang</a>
+                <a href="profil-riwayat-laporanku.html">Laporanku</a>
+            </nav>
+            <nav class="footer-col" aria-label="Bantuan">
+                <h3>Bantuan</h3>
+                <a href="landing.html#cara-kerja">Cara Kerja</a>
+                <a href="landing.html#kebijakan-privasi">Kebijakan Privasi</a>
+                <a href="landing.html#syarat-layanan">Syarat Layanan</a>
+            </nav>
+        </div>
+        <div class="footer-bottom container">
+            <nav class="footer-social" aria-label="Media sosial">
+                <a href="https://www.instagram.com/upnveteranjakarta/ " aria-label="Instagram">IG</a>
+                <a href="https://wa.me/6289682256314" aria-label="WhatsApp">WA</a>
+            </nav>
+            <p><small>© 2026 Losn't (Lost Not). Platform Barang Hilang &amp; Temuan Kampus UPNVJ.</small></p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/landing.js?v=2"></script>
+</body>
+
+</html>

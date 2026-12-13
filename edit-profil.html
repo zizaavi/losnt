@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profil - Losn't</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages/aksi.css">
+    <link rel="stylesheet" href="css/pages/profile.css">
+    <script src="js/auth-guard.js"></script>
+</head>
+<body data-nav="laporanku">
+
+    <div data-layout="navbar"></div>
+
+    <main class="container pf-shell">
+        <a href="profil-riwayat-laporanku.html" class="back-link">← Kembali ke Profil</a>
+        <section class="pf-card pf-edit-card" aria-labelledby="heading-edit-profil">
+            <div class="pf-progress">
+                <span class="pf-progress-label">Kelengkapan Profil: <b id="progressPct">0%</b></span>
+                <span class="pf-progress-hint" id="progressHint">Lengkapi datamu</span>
+                <div class="pf-bar" role="progressbar" aria-label="Kelengkapan profil" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><span id="progressFill"></span></div>
+            </div>
+
+            <h2 class="pf-h2"> </h2>
+            <div class="pf-cover pf-cover-sm" aria-hidden="true"></div>
+            <div class="pf-head">
+                <div class="pf-avatar" id="editAvatar" aria-hidden="true">?</div>
+                <div class="pf-who">
+                    <strong id="editNama">Memuat...</strong>
+                    <small id="editAvatarInfo">Pilih avatar di bawah, unggah fotomu sendiri, atau pakai inisial nama.</small>
+                </div>
+            </div>
+
+            <!-- Pilihan foto profil: avatar siap pakai, foto sendiri, atau inisial (api/auth/update_avatar.php) -->
+            <div class="pf-avatar-pilih">
+                <p class="pf-avatar-judul">Avatar siap pakai</p>
+                <div class="pf-avatar-grid" aria-label="Avatar siap pakai">
+                        <button type="button" class="pf-avatar-opsi" data-pilihan="magpie" aria-pressed="false" title="Magpie"><img src="img/avatar/avatar-magpie.svg" alt="Avatar Magpie"></button>
+                        <button type="button" class="pf-avatar-opsi" data-pilihan="rubah" aria-pressed="false" title="Rubah"><img src="img/avatar/avatar-rubah.svg" alt="Avatar Rubah"></button>
+                        <button type="button" class="pf-avatar-opsi" data-pilihan="kelinci" aria-pressed="false" title="Kelinci"><img src="img/avatar/avatar-kelinci.svg" alt="Avatar Kelinci"></button>
+                        <button type="button" class="pf-avatar-opsi" data-pilihan="rusa" aria-pressed="false" title="Rusa"><img src="img/avatar/avatar-rusa.svg" alt="Avatar Rusa"></button>
+                        <button type="button" class="pf-avatar-opsi" data-pilihan="kura-kura" aria-pressed="false" title="Kura-kura"><img src="img/avatar/avatar-kura-kura.svg" alt="Avatar Kura-kura"></button>
+                        <button type="button" class="pf-avatar-opsi" data-pilihan="tupai" aria-pressed="false" title="Tupai"><img src="img/avatar/avatar-tupai.svg" alt="Avatar Tupai"></button>
+                        <button type="button" class="pf-avatar-opsi" data-pilihan="burung-hantu" aria-pressed="false" title="Burung hantu"><img src="img/avatar/avatar-burung-hantu.svg" alt="Avatar Burung hantu"></button>
+                        <button type="button" class="pf-avatar-opsi" data-pilihan="kucing" aria-pressed="false" title="Kucing"><img src="img/avatar/avatar-kucing.svg" alt="Avatar Kucing"></button>
+                </div>
+                <div class="pf-avatar-aksi">
+                    <label class="btn btn-dark btn-sm" for="inputAvatar">Unggah Foto Sendiri</label>
+                    <button type="button" class="btn btn-light btn-sm" id="hapusAvatar">Pakai Inisial Nama</button>
+                    <input type="file" id="inputAvatar" class="pf-file" accept="image/png,image/jpeg">
+                    <small>Foto sendiri: JPG/PNG maks. 2 MB.</small>
+                </div>
+            </div>
+            <hr>
+
+            <form id="editProfileForm">
+                <h2 class="pf-h2">Kelengkapan Data Diri</h2>
+                <div id="editProfileAlert" class="alert-box" role="alert" hidden></div>
+                <div class="pf-form-grid">
+                    <div class="f-group">
+                        <label for="input-name">Nama Lengkap *</label>
+                        <input type="text" id="input-name" name="name" class="f-control" placeholder="Masukkan nama lengkap" minlength="2" maxlength="120" autocomplete="name" required>
+                    </div>
+                    <div class="f-group">
+                        <label for="input-email">Email <small class="muted">(tidak bisa diubah)</small></label>
+                        <input type="email" id="input-email" name="email" class="f-control readonly-field" readonly>
+                    </div>
+                    <div class="f-group">
+                        <label for="input-wa">Nomor WhatsApp Aktif *</label>
+                        <input type="tel" id="input-wa" name="phone" class="f-control" placeholder="08xxxxxxxxxx" maxlength="20" autocomplete="tel" required>
+                    </div>
+                    <div class="f-group">
+                        <label for="input-kampus">Area Kampus Utama *</label>
+                        <select id="input-kampus" name="campus_area" class="f-control" required>
+                            <option value="">-- Pilih Area Kampus --</option>
+                            <option value="Kampus Pondok Labu">Kampus Pondok Labu</option>
+                            <option value="Kampus Limo">Kampus Limo</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="pf-form-foot">
+                    <a href="profil-riwayat-laporanku.html" class="btn btn-light">Batal</a>
+                    <button type="submit" id="saveProfileBtn" class="btn btn-ink btn-lg">Simpan Perubahan</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <div data-layout="footer"></div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/bersama.js"></script>
+    <script src="js/profil.js"></script>
+</body>
+</html>

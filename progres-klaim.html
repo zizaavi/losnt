@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progres Klaim - Losn't</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages/aksi.css">
+    <script src="js/auth-guard.js"></script>
+</head>
+<body data-nav="laporanku">
+
+    <div data-layout="navbar"></div>
+
+    <main class="container page-shell">
+        <div class="form-container-md">
+            <div class="jelajah-header">
+                <div>
+                    <h1 class="figma-title" id="progJudul">Progres Pengajuan</h1>
+                    <p class="figma-subtitle" id="progSub">Pantau status verifikasi pengajuanmu di bawah ini.</p>
+                </div>
+                <a href="profil-riwayat-laporanku.html#saya" class="btn btn-light btn-sm">← Pengajuan Saya</a>
+            </div>
+
+            <p class="state-msg" id="progState" role="status">Memuat pengajuan...</p>
+
+            <div id="progIsi" hidden>
+                <section class="figma-form-card form-flush">
+                    <div class="item-mini item-mini-row">
+                        <div class="item-mini-img" id="progImg"></div>
+                        <div class="item-mini-text">
+                            <small class="code-text" id="progCode">#</small>
+                            <h2 class="item-mini-title" id="progTitle">-</h2>
+                            <p class="item-mini-meta" id="progPlace">-</p>
+                        </div>
+                        <mark class="chip-status" id="progChip">-</mark>
+                    </div>
+
+                    <div class="sidebar-progress progress-flat">
+                        <h3 class="sidebar-title" id="progStepJudul">Tahapan</h3>
+                        <ol class="progress-vertical" id="progSteps"></ol>
+                    </div>
+                </section>
+
+                <!-- ditolak: alasan dan ajukan ulang -->
+                <section class="figma-form-card hasil-card is-ditolak" id="boxTolak" hidden>
+                    <h2 class="section-divider-title">Pengajuan Ditolak</h2>
+                    <p class="hasil-label">Alasan dari pembuat laporan:</p>
+                    <blockquote class="hasil-quote" id="tolakAlasan">-</blockquote>
+                    <p class="help-hint" id="tolakSisa"></p>
+                    <div class="form-footer-btns">
+                        <a href="#" class="btn btn-light" id="tolakDetail">Lihat Detail Barang</a>
+                        <a href="#" class="btn btn-dark btn-lg" id="tolakUlang">Ajukan Ulang</a>
+                    </div>
+                </section>
+
+                <!-- disetujui: kontak dan lokasi -->
+                <section class="figma-form-card hasil-card is-setuju" id="boxSetuju" hidden>
+                    <h2 class="section-divider-title" id="setujuJudul">Pengajuan Disetujui</h2>
+                    <p class="hasil-lead" id="setujuLead"></p>
+
+                    <p class="alert-box is-success" id="sudahAmbil" hidden></p>
+
+                    <dl class="kontak-list">
+                        <div><dt>Hubungi</dt><dd id="kontakNama">-</dd></div>
+                        <div><dt>WhatsApp</dt><dd id="kontakWa">-</dd></div>
+                        <div><dt>Email</dt><dd id="kontakEmail">-</dd></div>
+                        <div id="lokasiBaris"><dt>Lokasi Barang</dt><dd id="kontakLokasi">-</dd></div>
+                    </dl>
+                    <div class="form-footer-btns">
+                        <a href="#" class="btn btn-dark btn-lg" id="btnWaKontak" target="_blank" rel="noopener">Hubungi via WhatsApp</a>
+                    </div>
+                </section>
+
+                <!-- data yang dikirim pengaju -->
+                <section class="figma-form-card">
+                    <h2 class="section-divider-title">Data Pengajuanmu</h2>
+                    <dl class="kontak-list">
+                        <div><dt id="labelAlasan">Alasan</dt><dd id="myAlasan">-</dd></div>
+                        <div><dt id="labelCiri">Ciri / Jawaban</dt><dd id="myCiri">-</dd></div>
+                        <div><dt>WhatsApp</dt><dd id="myWa">-</dd></div>
+                        <div><dt>Email</dt><dd id="myEmail">-</dd></div>
+                        <div><dt>Dikirim</dt><dd id="myWaktu">-</dd></div>
+                    </dl>
+                    <img id="myFoto" class="bukti-foto" alt="Foto bukti yang kamu kirim" hidden>
+                </section>
+
+                <section class="figma-form-card" id="boxRiwayat" hidden>
+                    <h2 class="section-divider-title">Riwayat Pengajuan untuk Barang Ini</h2>
+                    <ul class="riwayat-list" id="riwayatList"></ul>
+                </section>
+
+                <div class="form-footer-btns">
+                    <a href="#" class="btn btn-light" id="backToDetail">Lihat Detail Barang</a>
+                    <a href="jelajah-barang.html" class="btn btn-ink">Kembali ke Jelajah Barang →</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div data-layout="footer"></div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/bersama.js"></script>
+    <script src="js/pages/progres-klaim.js"></script>
+</body>
+</html>

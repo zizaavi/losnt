@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Barang - Losn't</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages/aksi.css">
+    <script src="js/auth-guard.js"></script>
+</head>
+<body data-nav="jelajah">
+
+    <div data-layout="navbar"></div>
+
+    <main class="container page-shell">
+        <div class="detail-topbar">
+            <a href="jelajah-barang.html" class="back-link back-link-flat">← Kembali ke Jelajah Barang</a>
+            <div class="status-switcher" id="statusSwitcher" aria-label="Status barang">
+                <p>Status:</p>
+                <span class="status-pill-btn" data-mode="hilang">Hilang</span>
+                <span class="status-pill-btn" data-mode="ditemukan">Ditemukan</span>
+                <span class="status-pill-btn" data-mode="menunggu">Diverifikasi</span>
+                <span class="status-pill-btn" data-mode="selesai">Selesai</span>
+            </div>
+        </div>
+
+        <p class="state-msg" id="dState" role="status">Memuat detail barang...</p>
+
+        <section class="detail-card-box" id="dKartu" aria-label="Informasi detail barang" hidden>
+            <div class="detail-photo-box" id="detailPhotoBox" role="img" aria-label="Foto barang"></div>
+
+            <div>
+                <div class="detail-badges">
+                    <mark class="badge-pill badge-cat" id="dCategory">-</mark>
+                    <mark class="badge-pill badge-found" id="dStatusBadge">-</mark>
+                    <small class="code-text" id="dCode">#</small>
+                </div>
+
+                <h1 class="figma-title detail-title" id="dTitle">-</h1>
+
+                <div class="detail-meta-grid">
+                    <div>
+                        <strong class="meta-label">Lokasi</strong>
+                        <p class="meta-val" id="dLocation">-</p>
+                    </div>
+                    <div>
+                        <strong class="meta-label" id="dTimeLabel">Waktu</strong>
+                        <p class="meta-val" id="dTime">-</p>
+                    </div>
+                    <div>
+                        <strong class="meta-label" id="dReporterLabel">Pelapor / Penemu</strong>
+                        <p class="meta-val" id="dReporter">-</p>
+                    </div>
+                    <div>
+                        <strong class="meta-label">Status Saat Ini</strong>
+                        <p class="meta-val" id="dCurrentStatus">-</p>
+                    </div>
+                </div>
+
+                <div>
+                    <strong class="detail-desc-label">Deskripsi Umum</strong>
+                    <p class="detail-desc" id="dDesc">-</p>
+                </div>
+
+                <div class="posko-info-banner" id="dBanner">
+                    <span class="banner-ico" id="dBannerIcon" aria-hidden="true">🛡️</span>
+                    <div>
+                        <strong class="banner-title" id="dBannerTitle">-</strong>
+                        <p class="banner-text" id="dBannerText">-</p>
+                    </div>
+                </div>
+
+                <div class="detail-actions" id="dAksi"></div>
+            </div>
+        </section>
+    </main>
+
+    <div data-layout="footer"></div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/bersama.js"></script>
+    <script src="js/pages/detail-barang.js"></script>
+</body>
+</html>

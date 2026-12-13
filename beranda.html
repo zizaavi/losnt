@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Losn't (Lost No More): platform kampus untuk melaporkan dan mencari barang hilang atau temuan di UPNVJ.">
+    <title>Beranda - Losn't</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages/beranda.css">
+    <script src="js/auth-guard.js"></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="beranda.html" class="brand"><img src="img/logom.png" alt="Losn't"></a>
+        <button type="button" class="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">☰</button>
+        <nav class="nav" id="menu" aria-label="Menu utama">
+            <a href="beranda.html" class="active" aria-current="page">Beranda</a>
+            <a href="jelajah-barang.html">Jelajahi Barang</a>
+            <a href="profil-riwayat-laporanku.html">Laporanku</a>
+        </nav>
+        <div class="nav-right">
+            <a href="profil-riwayat-laporanku.html" class="avatar" aria-label="Profil dan laporanku" title="Profil dan laporanku"><span aria-hidden="true">👤</span></a>
+        </div>
+    </header>
+
+    <main class="container" id="konten-utama">
+
+        <section class="home-hero" aria-labelledby="judul-hero">
+            <div>
+                <h1 id="judul-hero">Hilang? <span>Temukan lagi.</span></h1>
+                <p class="lead">Laporkan barang hilang atau temuanmu, lalu biarkan Magpie membantu mencocokkannya dengan laporan di seluruh kampus.</p>
+                <div class="hero-actions">
+                    <a href="hub-pilihan-laporan.html" class="btn btn-ink">Lapor Kehilangan</a>
+                    <search>
+                        <form class="mini-search" id="miniSearch" action="jelajah-barang.html" method="get">
+                            <input type="search" name="q" placeholder="Cari barang: KTM, dompet..." aria-label="Cari barang" autocomplete="off">
+                            <button class="btn btn-ink btn-sm" type="submit" aria-label="Cari">→</button>
+                        </form>
+                    </search>
+                </div>
+            </div>
+            <figure class="hero-photo">
+                <div class="pic" role="img" aria-label="Magpie di hutan"></div>
+                <div class="blob blob-tr" aria-hidden="true"></div>
+                <div class="blob blob-bl" aria-hidden="true"></div>
+                <figcaption class="float-card">
+                    <span class="icon-box" aria-hidden="true">👛</span>
+                    <div>
+                        <small><time datetime="2026-12-07T09:45+07:00">15 menit lalu</time></small>
+                        <strong>Dompet Kulit Coklat</strong>
+                        <p>Hilang di Perpustakaan Lt. 2</p>
+                    </div>
+                </figcaption>
+            </figure>
+        </section>
+
+        <section class="section" id="berita" aria-labelledby="judul-berita">
+            <div class="head-row">
+                <h2 id="judul-berita">Berita Kehilangan Terbaru</h2>
+                <div class="chips" role="group" aria-label="Geser berita">
+                    <button type="button" class="arrow" data-arah="kiri" aria-label="Sebelumnya">←</button>
+                    <button type="button" class="arrow" data-arah="kanan" aria-label="Berikutnya">→</button>
+                </div>
+            </div>
+            <div class="track" tabindex="0" role="region" aria-label="Daftar berita kehilangan terbaru">
+                <article class="slide paper news-card">
+                    <div class="thumb" role="img" aria-label="Foto dompet kulit coklat" style="background-image: url('img/lost-wallet.jpeg'); --pos: center 40%"></div>
+                    <header class="card-meta">
+                        <span class="tag tag-lost">Hilang</span>
+                        <time datetime="2026-12-07T09:45+07:00">15 menit lalu</time>
+                    </header>
+                    <h3>Dompet Kulit Coklat</h3>
+                    <p>Berisi KTM dan beberapa kartu ATM. Terakhir terlihat di meja baca.</p>
+                    <footer class="news-foot">
+                        <small><span aria-hidden="true">📍</span> Perpustakaan UPNVJ • Lt. 2</small>
+                        <a href="detail-barang.html?id=LSN-2026-044" class="go" aria-label="Lihat detail Dompet Kulit Coklat">→</a>
+                    </footer>
+                </article>
+                <article class="slide paper news-card">
+                    <div class="thumb" role="img" aria-label="Foto AirPods dengan case biru muda" style="background-image: url('img/lost-earphone.jpeg'); --pos: center 20%"></div>
+                    <header class="card-meta">
+                        <span class="tag tag-lost">Hilang</span>
+                        <time datetime="2026-12-07T09:00+07:00">1 jam lalu</time>
+                    </header>
+                    <h3>AirPods Pro Gen 2</h3>
+                    <p>Menggunakan case silikon biru muda dengan gantungan kunci kecil berbentuk bintang.</p>
+                    <footer class="news-foot">
+                        <small><span aria-hidden="true">📍</span> Perpustakaan UPNVJ • Lt. 2</small>
+                        <a href="detail-barang.html?id=LSN-2026-042" class="go" aria-label="Lihat detail AirPods Pro Gen 2">→</a>
+                    </footer>
+                </article>
+                <article class="slide paper news-card">
+                    <div class="thumb" role="img" aria-label="Foto tumbler stainless hijau sage" style="background-image: url('img/lost-tumblr.jpeg'); --pos: center 20%"></div>
+                    <header class="card-meta">
+                        <span class="tag tag-found">Ditemukan</span>
+                        <time datetime="2026-12-04T10:15+07:00">3 hari lalu</time>
+                    </header>
+                    <h3>Tumbler Stainless Hijau Sage</h3>
+                    <p>Botol minum stainless hijau sage ditemukan tertinggal di meja ruang diskusi Lt. 3. Sudah dititipkan di Posko Aman.</p>
+                    <footer class="news-foot">
+                        <small><span aria-hidden="true">📍</span> FIK Gedung Ki Hajar Dewantara Lt. 3</small>
+                        <a href="detail-barang.html?id=LSN-2026-041" class="go" aria-label="Lihat detail Tumbler Stainless Hijau Sage">→</a>
+                    </footer>
+                </article>
+                <article class="slide paper news-card">
+                    <div class="thumb" role="img" aria-label="Foto kartu mahasiswa (disensor)" style="background-image: url('img/ktm.jpeg')"></div>
+                    <header class="card-meta">
+                        <span class="tag tag-found">Ditemukan</span>
+                        <time datetime="2026-12-01T14:10+07:00">6 hari lalu</time>
+                    </header>
+                    <h3>KTM UPNVJ (N***)</h3>
+                    <p>Kartu tanda mahasiswa ditemukan di area kantin dan diamankan di Posko Aman. Detail sensitif disensor.</p>
+                    <footer class="news-foot">
+                        <small><span aria-hidden="true">📍</span> Kantin UPNVJ • Meja Selatan</small>
+                        <a href="detail-barang.html?id=LSN-2026-034" class="go" aria-label="Lihat detail KTM UPNVJ">→</a>
+                    </footer>
+                </article>
+            </div>
+            <div class="dots" aria-hidden="true"></div>
+        </section>
+
+        <section class="section" id="barang" aria-labelledby="judul-barang">
+            <div class="head-row">
+                <h2 id="judul-barang">Barang Hilang &amp; Ditemukan</h2>
+                <div class="chips" id="filterChips" role="group" aria-label="Filter jenis barang">
+                    <button type="button" class="chip active" data-filter="semua">Semua</button>
+                    <button type="button" class="chip" data-filter="hilang">Barang Hilang</button>
+                    <button type="button" class="chip" data-filter="ditemukan">Barang Ditemukan</button>
+                </div>
+            </div>
+            <div class="browse">
+                <div class="list" role="group" aria-label="Daftar barang">
+                    <button type="button" class="list-item active" data-status="ditemukan" data-id="LSN-2026-043" data-title="Kunci Motor Honda" data-desc="Kunci kontak motor Honda Beat dengan gantungan tali biru bertuliskan nama kampus." data-place="FEB UPNVJ • Parkiran Timur" aria-controls="detail">
+                        <img src="img/honda.jpeg" alt="" class="list-thumb" loading="lazy">
+                        <span class="list-text">
+                            <small>Ditemukan</small><strong>Kunci Motor Honda</strong><small>FEB UPNVJ • Parkiran Timur, 30 menit lalu</small>
+                        </span>
+                    </button>
+                    <button type="button" class="list-item" data-status="hilang" data-id="LSN-2026-042" data-title="AirPods Pro Gen 2" data-desc="AirPods Pro Gen 2 dengan case silikon biru muda dan gantungan kunci kecil berbentuk bintang, terakhir terlihat di lantai 2 perpustakaan." data-place="Perpustakaan UPNVJ • Lt. 2" aria-controls="detail">
+                        <img src="img/lost-earphone.jpeg" alt="" class="list-thumb" loading="lazy">
+                        <span class="list-text">
+                            <small>Hilang</small><strong>AirPods Pro Gen 2</strong><small>Perpustakaan UPNVJ • Lt. 2</small>
+                        </span>
+                    </button>
+                    <button type="button" class="list-item" data-status="ditemukan" data-id="LSN-2026-041" data-title="Tumbler Stainless Hijau Sage" data-desc="Botol minum stainless warna hijau sage ditemukan tertinggal di meja ruang diskusi Lt. 3. Sudah dititipkan di Posko Aman." data-place="FIK UPNVJ • Gedung Ki Hajar Dewantara Lt. 3" aria-controls="detail">
+                        <img src="img/lost-tumblr.jpeg" alt="" class="list-thumb" loading="lazy">
+                        <span class="list-text">
+                            <small>Ditemukan</small><strong>Tumbler Stainless Hijau Sage</strong><small>FIK UPNVJ • Gedung Ki Hajar Dewantara Lt. 3</small>
+                        </span>
+                    </button>
+                    <button type="button" class="list-item" data-status="ditemukan" data-id="LSN-2026-034" data-title="KTM UPNVJ (N***)" data-desc="Kartu tanda mahasiswa ditemukan di area kantin dan diamankan di Posko Aman. Detail sensitif disensor." data-place="Kantin UPNVJ • Meja Selatan" aria-controls="detail">
+                        <img src="img/ktm.jpeg" alt="" class="list-thumb" loading="lazy">
+                        <span class="list-text">
+                            <small>Ditemukan</small><strong>KTM UPNVJ (N***)</strong><small>Kantin UPNVJ • Meja Selatan</small>
+                        </span>
+                    </button>
+                </div>
+                <article class="paper detail-panel" id="detail" aria-live="polite">
+                 <div class="pic" id="pPic" role="img" aria-label="Foto barang"></div>
+                    <div>
+                        <span class="tag tag-found" id="pTag">Ditemukan</span>
+                        <h3 id="pTitle">Kunci Motor Honda</h3>
+                        <p id="pPlace">📍 FEB UPNVJ • Parkiran Timur</p>
+                        <p id="pDesc" style="margin-top:6px">Kunci kontak motor Honda Beat dengan gantungan tali biru bertuliskan nama kampus.</p>
+                        <a href="detail-barang.html?id=LSN-2026-043" id="pLink" class="btn btn-ink btn-sm">Lihat Detail / Klaim Barang →</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+       <section class="section" aria-labelledby="judul-lapor">
+    <div class="quick">
+        <div>
+            <p class="quick-eyebrow">Aksi cepat kampus</p>
+            <h2 id="judul-lapor">Kehilangan atau menemukan barang?</h2>
+            <p class="lead">Isi laporan singkat di sini. Pengumuman akan langsung tampil di papan berita kampus agar lebih cepat ditemukan oleh pemiliknya.</p>
+        </div>
+
+        <div class="quick-side">
+            <figure class="quick-photo">
+                <img src="img/magpie_pilih.jpeg" alt="Ilustrasi burung magpie, maskot Losn't" loading="lazy">
+            </figure>
+            <div class="quick-choices">
+                <p class="quick-choices-title">Mau lapor yang mana?</p>
+                <a href="form-lapor-kehilangan.html" class="quick-choice is-lost">
+                    <span class="quick-choice-icon" aria-hidden="true">🔍</span>
+                    <span class="quick-choice-text">
+                        <strong>Lapor Kehilangan</strong>
+                        <small>Barangmu hilang di area kampus</small>
+                    </span>
+                    <span class="quick-choice-arrow" aria-hidden="true">→</span>
+                </a>
+                <a href="form-lapor-temuan.html" class="quick-choice is-found">
+                    <span class="quick-choice-icon" aria-hidden="true">🤝</span>
+                    <span class="quick-choice-text">
+                        <strong>Lapor Temuan</strong>
+                        <small>Kamu menemukan barang milik orang lain</small>
+                    </span>
+                    <span class="quick-choice-arrow" aria-hidden="true">→</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+</section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="footer-top container">
+            <div class="footer-col">
+                <img src="img/logom.png" alt="Losn't" class="footer-logo">
+                <p>Platform kampus untuk membantu barang hilang menemukan jalan pulang.</p>
+                <h3>Hubungi Kami</h3>
+                <address>
+                    <p><span aria-hidden="true">📞</span> <a href="https://wa.me/6289682256314">(+62) 896-8225-6314</a></p>
+                    <p><span aria-hidden="true">✉️</span> <a href="https://line.me/R/ti/p/@319wpvoi?oat_content=url&ts=03141202">line admin</a></p>
+                </address>
+            </div>
+            <nav class="footer-col" aria-label="Menu footer">
+                <h3>Menu</h3>
+                <a href="beranda.html">Beranda</a>
+                <a href="jelajah-barang.html">Jelajahi Barang</a>
+                <a href="profil-riwayat-laporanku.html">Laporanku</a>
+            </nav>
+            <nav class="footer-col" aria-label="Bantuan">
+                <h3>Bantuan</h3>
+                <a href="landing.html#cara-kerja">Cara Kerja</a>
+                <a href="landing.html#kebijakan-privasi">Kebijakan Privasi</a>
+                <a href="landing.html#syarat-layanan">Syarat Layanan</a>
+            </nav>
+        </div>
+        <div class="footer-bottom container">
+            <nav class="footer-social" aria-label="Media sosial">
+                <a href="https://www.instagram.com/upnveteranjakarta/ " aria-label="Instagram">IG</a>
+                <a href="https://wa.me/6289682256314" aria-label="WhatsApp">WA</a>
+            </nav>
+            <p><small>© 2026 Losn't (Lost Not). Platform Barang Hilang &amp; Temuan Kampus UPNVJ.</small></p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/beranda.js"></script>
+</body>
+</html>

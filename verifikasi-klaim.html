@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifikasi Pengajuan - Losn't</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages/aksi.css">
+    <link rel="stylesheet" href="css/pages/verifikasi.css">
+    <script src="js/auth-guard.js"></script>
+</head>
+<body data-nav="laporanku">
+
+    <div data-layout="navbar"></div>
+
+    <main class="container page-shell vk-shell">
+        <a href="profil-riwayat-laporanku.html#masuk" class="back-link">← Kembali ke Pengajuan Masuk</a>
+
+        <header class="vk-card vk-title">
+            <h1 id="verifJudul">Verifikasi Pengajuan Klaim</h1>
+            <p id="verifSubtitle">Pastikan ciri khusus yang diajukan sesuai dengan barang temuanmu sebelum menyetujui klaim.</p>
+        </header>
+
+        <p class="state-msg" id="verifState" role="status">Memuat pengajuan...</p>
+
+        <div id="verifCard" hidden>
+            <section class="vk-card vk-progress" aria-labelledby="vkProgJudul">
+                <div class="vk-progress-head">
+                    <h2 id="vkProgJudul">Progres Verifikasi</h2>
+                    <span class="vk-tahap" id="verifTahap">Tahap 1 dari 4</span>
+                </div>
+                <ol class="vk-steps" id="verifProgress">
+                    <li><b class="vk-dot">1</b><strong id="stepJudul1">Klaim Diajukan</strong><small>Status awal: Menunggu Verifikasi</small></li>
+                    <li><b class="vk-dot">2</b><strong>Sedang Diverifikasi</strong><small>Kamu mencocokkan ciri khusus</small></li>
+                    <li><b class="vk-dot">3</b><strong id="stepJudul3">Disetujui / Ditolak</strong><small>Kontak dibuka bila disetujui</small></li>
+                    <li><b class="vk-dot">4</b><strong id="stepJudul4">Selesai</strong><small id="stepDesc4">Barang diambil pemiliknya</small></li>
+                </ol>
+            </section>
+
+            <div class="vk-row">
+                <section class="vk-card vk-item" aria-labelledby="verifItemTitle">
+                    <img id="verifThumb" class="vk-thumb" src="img/logom.png" alt="">
+                    <div class="vk-item-info">
+                        <div class="vk-item-top">
+                            <small class="code-text" id="verifCode">#</small>
+                            <mark class="vk-chip" id="verifStatus">menunggu verifikasi</mark>
+                        </div>
+                        <h2 id="verifItemTitle">Nama barang</h2>
+                        <p class="vk-meta" id="verifJenis">Klaim kepemilikan barang temuan</p>
+                        <a href="detail-barang.html" id="verifDetailLink" class="vk-link">Lihat detail barang →</a>
+                    </div>
+                </section>
+
+                <aside class="vk-side">
+                    <section class="vk-card vk-contact" aria-labelledby="vkKontakJudul">
+                        <h3 id="vkKontakJudul">Informasi Kontak Pengaju</h3>
+                        <div class="vk-field">
+                            <label for="verifNama">Nama</label>
+                            <div class="vk-field-row">
+                                <i class="vk-i vk-i-doc" aria-hidden="true"></i>
+                                <input type="text" id="verifNama" value="" readonly>
+                            </div>
+                        </div>
+                        <div class="vk-field">
+                            <label for="verifWa">Nomor WhatsApp Aktif</label>
+                            <div class="vk-field-row">
+                                <i class="vk-i vk-i-phone" aria-hidden="true"></i>
+                                <input type="text" id="verifWa" value="" readonly>
+                                <a href="#" id="verifWaLink" class="vk-wa-btn" target="_blank" rel="noopener" aria-label="Tanya pengaju lewat WhatsApp" title="Tanya pengaju lewat WhatsApp" hidden>→</a>
+                            </div>
+                        </div>
+                        <div class="vk-field">
+                            <label for="verifEmail">Email</label>
+                            <div class="vk-field-row">
+                                <i class="vk-i vk-i-mail" aria-hidden="true"></i>
+                                <input type="text" id="verifEmail" value="" readonly>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="vk-note" role="note">
+                        <i class="vk-i vk-i-alert" aria-hidden="true"></i>
+                        <div>
+                            <strong>Perhatian &amp; Panduan Keamanan</strong>
+                            <p>Cocokkan jawaban dengan ciri yang kamu catat. Kalau ragu, tanyakan detail tambahan lewat WhatsApp sebelum menyetujui. Jangan membagikan informasi sensitif.</p>
+                        </div>
+                    </section>
+                </aside>
+            </div>
+
+            <section class="vk-card vk-proof" aria-labelledby="vkBuktiJudul">
+                <div class="vk-proof-head">
+                    <h2 id="vkBuktiJudul"><i class="vk-i vk-i-doc" aria-hidden="true"></i><span id="verifLabelBukti">Bukti &amp; Ciri Khusus dari Pengaju</span></h2>
+                    <span class="vk-tag">Kecocokan Ciri</span>
+                </div>
+                <p class="vk-pertanyaan" id="verifPertanyaan" hidden></p>
+                <blockquote class="vk-quote" id="verifCiri">-</blockquote>
+
+                <div class="vk-pair">
+                    <div class="vk-box">
+                        <span id="verifLabelAlasan">Alasan Pengajuan</span>
+                        <p id="verifAlasan">-</p>
+                    </div>
+                    <div class="vk-box is-private" id="verifCompare">
+                        <span>Ciri Khusus di Laporanmu (hanya kamu yang melihat ini)</span>
+                        <p id="verifCiriAsli">-</p>
+                    </div>
+                </div>
+
+                <figure class="vk-bukti" id="verifBukti" hidden>
+                    <img id="verifBuktiImg" src="img/logom.png" alt="Foto bukti dari pengaju">
+                    <figcaption>Foto bukti dari pengaju</figcaption>
+                </figure>
+
+                <!-- Aksi: tampil hanya kalau masih menunggu verifikasi -->
+                <div class="vk-foot" id="verifAksi">
+                    <label class="vk-check" for="verifCek">
+                        <input type="checkbox" id="verifCek">
+                        <span id="verifCekTeks">Saya telah memeriksa dan memastikan kecocokan ciri khusus barang ini.</span>
+                    </label>
+                    <div class="vk-actions">
+                        <button type="button" class="btn btn-danger" id="btnTolak">Tolak Klaim</button>
+                        <button type="button" class="btn btn-dark" id="btnSetuju" disabled>Setujui Klaim ✓</button>
+                    </div>
+                </div>
+
+                <!-- Hasil: tampil kalau pengajuan sudah diputuskan -->
+                <div class="verif-hasil" id="verifHasil" hidden>
+                    <p id="verifHasilTeks"></p>
+                    <p class="verif-catatan" id="verifHasilCatatan" hidden></p>
+                    <div class="modal-actions verif-actions">
+                        <a href="profil-riwayat-laporanku.html#masuk" class="btn btn-light">Kembali ke Laporanku</a>
+                        <a href="#" id="btnWa" class="btn btn-dark" target="_blank" rel="noopener" hidden>Hubungi via WhatsApp</a>
+                        <a href="#" id="btnSerah" class="btn btn-ink" hidden>Lanjut ke Serah Terima →</a>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <dialog class="losnt-modal" id="verifDialog" aria-labelledby="dlgJudul">
+        <h3 id="dlgJudul">Setujui pengajuan ini?</h3>
+        <p id="dlgIsi"></p>
+        <div class="f-group" id="dlgCatatanWrap" hidden>
+            <label for="dlgCatatan">Alasan penolakan * <small class="muted">(ditampilkan ke pengaju)</small></label>
+            <textarea id="dlgCatatan" class="f-control" rows="3" maxlength="255" placeholder="Contoh: Jawaban warna stiker tidak cocok dengan barang yang saya temukan."></textarea>
+            <small class="help-hint" id="dlgCatatanHint">Minimal 5 karakter.</small>
+        </div>
+        <div class="modal-actions">
+            <button type="button" class="btn btn-light" id="dlgBatal">Batal</button>
+            <button type="button" class="btn btn-dark" id="dlgYa">Ya, lanjutkan</button>
+        </div>
+    </dialog>
+
+    <div data-layout="footer"></div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/bersama.js"></script>
+    <script src="js/pages/verifikasi-klaim.js"></script>
+</body>
+</html>

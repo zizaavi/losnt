@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajukan Klaim Kepemilikan - Losn't</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/pages/aksi.css">
+    <script src="js/auth-guard.js"></script>
+    <script src="js/cek-profil.js"></script>
+</head>
+<body data-nav="jelajah">
+
+    <div data-layout="navbar"></div>
+
+    <main class="container page-shell">
+        <div class="form-container-lg">
+            <a href="jelajah-barang.html" id="backToDetail" class="back-link">← Kembali ke Detail Barang</a>
+            <h1 class="figma-title">Ajukan Klaim Kepemilikan</h1>
+            <p class="figma-subtitle">Jawab verifikasi di bawah ini untuk membuktikan bahwa barang ini milikmu. Setelah disetujui, kamu akan mendapat kontak penemu.</p>
+
+            <p class="state-msg" id="klaimState" role="status" hidden></p>
+
+            <div class="klaim-2col" id="klaimIsi">
+                <form class="figma-form-card form-flush" id="formKlaim">
+                    <div class="posko-info-banner is-lost-banner banner-flush">
+                        <span aria-hidden="true">ℹ️</span>
+                        <p class="banner-text"><strong>Perhatian:</strong> Jangan memasukkan informasi sensitif yang tidak diperlukan (seperti NIK, nomor rekening, atau kata sandi).</p>
+                    </div>
+
+                    <div id="klaimAlert" class="alert-box" role="alert" hidden></div>
+
+                    <div class="f-group">
+                        <label for="alasanKlaim">Alasan Barang Ini Milikmu *</label>
+                        <textarea id="alasanKlaim" class="f-control" rows="3" minlength="10" maxlength="1000" placeholder="Jelaskan kapan dan di mana kamu terakhir kali menggunakan barang ini..." required></textarea>
+                    </div>
+
+                    <div class="pertanyaan-box" id="pertanyaanBox" hidden>
+                        <small>Pertanyaan verifikasi dari penemu</small>
+                        <strong id="pertanyaanTeks">-</strong>
+                    </div>
+
+                    <div class="f-group">
+                        <label for="ciriPemilik" id="labelCiri">Ciri Khusus yang Hanya Diketahui Pemilik *</label>
+                        <textarea id="ciriPemilik" class="f-control" rows="3" minlength="3" maxlength="1000" placeholder="Contoh: Ada stiker kecil di bagian bawah botol dan goresan halus dekat tutup..." required></textarea>
+                    </div>
+
+                    <div class="f-group">
+                        <div class="label-row">
+                            <label for="buktiKlaim">Bukti Kepemilikan (Foto / Struk)</label>
+                            <small class="label-note">Opsional • JPG/PNG maks. 2 MB</small>
+                        </div>
+                        <label class="dropzone-figma dropzone-sm" for="buktiKlaim">
+                            <span>📤 <strong id="labelBukti">Unggah foto lama atau bukti pembelian</strong></span>
+                            <input type="file" id="buktiKlaim" accept="image/png,image/jpeg">
+                        </label>
+                        <img id="previewBukti" class="preview-thumb" alt="Pratinjau bukti kepemilikan">
+                    </div>
+
+                    <div class="f-grid-2 grid-flush">
+                        <div class="f-group group-flush">
+                            <label for="waKlaim">Nomor WhatsApp Aktif *</label>
+                            <input type="tel" id="waKlaim" class="f-control" placeholder="0812-xxxx-xxxx" required>
+                        </div>
+                        <div class="f-group group-flush">
+                            <label for="emailKlaim">Email Kampus UPNVJ</label>
+                            <input type="email" id="emailKlaim" class="f-control" placeholder="nama@mahasiswa.upnvj.ac.id">
+                        </div>
+                    </div>
+
+                    <div class="form-footer-btns">
+                        <a href="jelajah-barang.html" id="cancelKlaim" class="btn btn-light">Batal</a>
+                        <button type="submit" class="btn btn-dark btn-lg" id="kirimKlaim">Kirim Pengajuan Klaim →</button>
+                    </div>
+                </form>
+
+                <aside>
+                    <div class="sidebar-card item-mini">
+                        <div class="item-mini-img" id="sideImg"></div>
+                        <div>
+                            <span class="code-text" id="sideCode">#</span>
+                            <h2 class="item-mini-title" id="sideTitle">Memuat...</h2>
+                            <p class="item-mini-meta" id="sidePlace"></p>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-progress">
+                        <h3 class="sidebar-title">Progres Verifikasi Klaim</h3>
+                        <ol class="progress-vertical">
+                            <li class="is-current">
+                                <span class="step-circle">1</span>
+                                <div><strong class="step-title">Klaim Diajukan</strong><small class="step-desc">Status awal: Menunggu Verifikasi</small></div>
+                            </li>
+                            <li>
+                                <span class="step-circle">2</span>
+                                <div><strong class="step-title">Sedang Diverifikasi</strong><small class="step-desc">Jawabanmu dicocokkan dengan ciri yang dicatat penemu</small></div>
+                            </li>
+                            <li>
+                                <span class="step-circle">3</span>
+                                <div><strong class="step-title">Klaim Disetujui / Ditolak</strong><small class="step-desc">Kontak penemu muncul bila disetujui</small></div>
+                            </li>
+                            <li>
+                                <span class="step-circle">4</span>
+                                <div><strong class="step-title">Barang Diambil</strong><small class="step-desc">Serah terima barang dengan foto bukti</small></div>
+                            </li>
+                        </ol>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </main>
+
+    <div data-layout="footer"></div>
+
+    <script src="js/layout.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/bersama.js"></script>
+    <script src="js/pages/ajukan-klaim-kepemilikan.js"></script>
+</body>
+</html>
