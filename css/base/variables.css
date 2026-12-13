@@ -1,0 +1,24 @@
+/* VARIABEL : ubah warna/ukuran di sini, semua halaman ikut berubah */
+:root {
+    --bg: #fdf7ee;
+    --paper: #fffdf8;
+    --headings: #1C1C17;
+    --ink: #1f2a33;
+    --muted: #6b7580;
+    --line: #e3d9c7;
+    --blue: #285d7f;
+    --blue-soft: #dfeaf6;
+    --sage: #e3ebe0;
+    --peach: #fbe6d2;
+    --tape: #e8c99b;
+    --wood: #7a5a3a;
+    --blue-dark: #1c4259;
+    --ink-dark: #0e151b;
+    --tan: #c9a06a;
+    --radius: 14px;
+    --shadow: 0 8px 24px rgba(60, 45, 20, 0.12);
+    --max: 1100px;
+    --noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 70 Q360 0 720 50 T1440 30 V100 H0 Z' fill='%23000'/%3E%3C/svg%3E");
+}
+

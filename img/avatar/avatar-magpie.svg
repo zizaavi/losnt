@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Magpie">
+<title>Magpie</title>
+<circle cx="60" cy="60" r="60" fill="#dfeaf6"/>
+<path d="M30 96 C30 62 44 38 62 38 C82 38 92 56 92 74 L92 96 Z" fill="#2b3a4a"/>
+<path d="M44 96 C44 76 52 64 64 64 C76 64 84 76 84 96 Z" fill="#f7f4ee"/>
+<path d="M88 62 L106 56 L90 70 Z" fill="#e8a33d"/>
+<circle cx="72" cy="56" r="5" fill="#fff"/><circle cx="73" cy="56" r="3" fill="#231f1e"/>
+<path d="M30 70 C20 74 16 84 18 94 C24 86 30 82 36 80 Z" fill="#26507a"/>
+</svg>

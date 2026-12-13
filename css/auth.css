@@ -1,0 +1,330 @@
+/* AUTH.CSS : halaman masuk & register (gaya Paper Craft, berdiri sendiri) */
+
+:root {
+    --bg: #fdf7ee;
+    --ink: #1f2a33;
+    --muted: #6b7580;
+    --blue: #285d7f;
+    --field: #f6efe2;
+    --line: #e3d9c7;
+    --frame: #cde2f7;
+
+    /* ikon (garis tipis) */
+    --i-mail: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E");
+    --i-lock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");
+    --i-user: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 20c0-4 4-6 8-6s8 2 8 6'/%3E%3C/svg%3E");
+    --i-eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+    --i-eyeoff: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/%3E%3Cpath d='M3 3l18 18'/%3E%3C/svg%3E");
+}
+
+
+/* BASE */
+
+* {
+    box-sizing: border-box;
+}
+body.auth-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 30px 0;
+    display: grid;
+    place-items: center;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Poppins", sans-serif;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+h1, h2, p {
+    margin: 0;
+}
+
+
+/* KARTU UTAMA */
+
+.auth-card {
+    width: 92%;
+    max-width: 880px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 12px 40px rgba(60, 45, 20, 0.14);
+}
+
+
+/* SISI KIRI (ILUSTRASI) */
+
+.auth-art {
+    display: flex;
+    min-height: 480px;
+}
+.art-img {
+    flex: 1;
+    display: flex;
+    align-items: flex-end;
+    padding: 30px;
+    background-size: cover;
+    background-position: center;
+}
+.art-login {
+    /* ganti dengan gambarmu: img/login-art.jpg */
+    background-size: cover;
+    background-position: 5% 87%;
+    background-image: linear-gradient(to top, rgba(20, 30, 30, 0.55), rgba(20, 30, 30, 0) 60%), url("../img/login.jpeg");
+}
+.art-register {
+    /* ganti dengan gambarmu: img/register-art.jpg */
+    background-position: 5% 20%;
+    background-image: url("../img/register.jpeg");
+}
+.auth-art.framed {
+    padding: 10px;
+    background: var(--frame);
+}
+.auth-art.framed .art-img {
+    border-radius: 6px;
+}
+.art-text {
+    color: white;
+}
+.art-text h2 {
+    margin-bottom: 8px;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+.art-text p {
+    font-size: 15px;
+    line-height: 1.6;
+    opacity: 0.92;
+}
+
+
+/* SISI KANAN (FORM) */
+
+.auth-form {
+    padding: 36px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.logo-img {
+    display: block;
+    height: 46px;
+    width: auto;
+    margin-bottom: 14px;
+}
+.auth-form h1 {
+    font-size: 24px;
+    font-weight: 700;
+}
+.sub {
+    margin: 4px 0 22px;
+    font-size: 11px;
+    color: var(--muted);
+}
+.field {
+    margin-bottom: 16px;
+}
+.field label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+.label-row a {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--blue);
+}
+.label-row a:hover {
+    text-decoration: underline;
+}
+
+
+/* INPUT */
+
+.input {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 2px;
+    color: var(--muted);
+    border-bottom: 1.5px solid var(--line);
+    transition: border-color 0.2s;
+}
+.input:focus-within {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+.input input {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+}
+.input input::placeholder {
+    color: #a6a094;
+}
+.filled .input {
+    padding: 0 12px;
+    background: var(--field);
+    border: 1.5px solid transparent;
+    border-radius: 6px;
+}
+.filled .input:focus-within {
+    background: white;
+    border-color: var(--blue);
+}
+.ico {
+    flex-shrink: 0;
+    width: 15px;
+    height: 15px;
+    background: currentColor;
+    -webkit-mask: var(--i) center / contain no-repeat;
+    mask: var(--i) center / contain no-repeat;
+}
+.ico-mail {
+    --i: var(--i-mail);
+}
+.ico-lock {
+    --i: var(--i-lock);
+}
+.ico-user {
+    --i: var(--i-user);
+}
+.ico-eye {
+    --i: var(--i-eye);
+}
+.toggle-pass.on .ico-eye {
+    --i: var(--i-eyeoff);
+}
+.toggle-pass {
+    display: flex;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+
+/* TOMBOL & LINK BAWAH */
+
+.btn-main {
+    width: 100%;
+    margin-top: 8px;
+    padding: 11px;
+    border: none;
+    border-radius: 8px;
+    background: var(--blue);
+    color: white;
+    font-family: "Poppins", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+.btn-main:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(40, 93, 127, 0.3);
+}
+.btn-main:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+.auth-alert {
+    margin: 4px 0 12px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    border: 1px solid transparent;
+}
+.auth-alert.is-error {
+    background: #fff5f5;
+    color: #b42318;
+    border-color: #fecaca;
+}
+.auth-alert.is-success {
+    background: #ecfdf3;
+    color: #166534;
+    border-color: #bbf7d0;
+}
+.switch {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 11px;
+    color: var(--muted);
+}
+.switch a {
+    font-weight: 700;
+    color: var(--blue);
+}
+.switch a:hover {
+    text-decoration: underline;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 720px) {
+    .auth-card {
+        grid-template-columns: 1fr;
+    }
+    .auth-art {
+        min-height: 190px;
+    }
+    .auth-form {
+        padding: 28px 24px;
+    }
+}
+
+
+/* TAMBAHAN REGISTER: No. WhatsApp & Area Kampus */
+
+.ico-phone {
+    --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z'/%3E%3C/svg%3E");
+}
+.ico-pin {
+    --i: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z'/%3E%3Ccircle cx='12' cy='10' r='3'/%3E%3C/svg%3E");
+}
+.input select {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 22px 9px 0;
+    border: none;
+    outline: none;
+    background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7580' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 2px center / 14px;
+    color: var(--ink);
+    font-family: "Poppins", sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+}
+/* sebelum dipilih, tampil seperti placeholder */
+.input select:invalid {
+    color: #a6a094;
+}
+.input select option {
+    color: var(--ink);
+}

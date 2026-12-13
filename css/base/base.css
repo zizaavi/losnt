@@ -1,0 +1,60 @@
+/* BASE : reset, tipografi, wadah */
+* {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Poppins", sans-serif;
+    line-height: 1.6;
+    
+}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: var(--noise);
+    opacity: 50%;
+    pointer-events: none;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+img {
+    max-width: 100%;
+    display: block;
+}
+:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+.container {
+    width: 92%;
+    max-width: var(--max);
+    margin: 0 auto;
+}
+.section {
+    padding: 56px 0;
+}
+.section h2 {
+    font-size: 26px;
+    line-height: 1.25;
+}
+.lead {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--muted);
+}
+.center {
+    text-align: center;
+}

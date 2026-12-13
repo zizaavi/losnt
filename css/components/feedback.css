@@ -1,0 +1,145 @@
+/* FEEDBACK : pesan, toast, dialog, dan chip status yang dipakai banyak halaman */
+
+/* kotak pesan di atas/bawah form */
+.alert-box {
+    margin: 0 0 16px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.alert-box.is-error {
+    background: #fff5f5;
+    color: #b42318;
+    border-color: #fecaca;
+}
+.alert-box.is-success {
+    background: #ecfdf3;
+    color: #166534;
+    border-color: #bbf7d0;
+}
+.alert-box.is-info {
+    background: var(--blue-soft);
+    color: var(--blue-dark);
+    border-color: #c4d6ea;
+}
+.alert-box a {
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* pesan saat memuat / data tidak ditemukan */
+.state-msg {
+    margin: 18px 0;
+    padding: 28px 20px;
+    text-align: center;
+    background: var(--paper);
+    border: 1px dashed var(--line);
+    border-radius: 16px;
+    color: var(--muted);
+    font-size: 13.5px;
+    line-height: 1.7;
+}
+.state-msg a {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* toast kecil di pojok kanan bawah */
+.losnt-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    max-width: min(360px, calc(100% - 48px));
+    background: var(--blue);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 12px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    box-shadow: var(--shadow);
+    z-index: 999;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.25s, transform 0.25s;
+    pointer-events: none;
+}
+.losnt-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* dialog konfirmasi */
+dialog.losnt-modal {
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--paper);
+    color: var(--ink);
+    padding: 24px;
+    max-width: 440px;
+    width: 90%;
+    box-shadow: var(--shadow);
+}
+dialog.losnt-modal::backdrop {
+    background: rgba(14, 21, 27, 0.5);
+}
+.losnt-modal h3 {
+    margin: 0 0 8px;
+    color: var(--headings);
+    font-size: 1.1rem;
+}
+.losnt-modal p {
+    margin: 0 0 16px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.55;
+}
+.losnt-modal textarea {
+    width: 100%;
+    margin-bottom: 6px;
+}
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+/* chip status pengajuan */
+.chip-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: capitalize;
+    background: #fef3c7;
+    color: #92400e;
+    white-space: nowrap;
+}
+.chip-status.is-ok {
+    background: var(--sage);
+    color: #275937;
+}
+.chip-status.is-no {
+    background: #fde8e8;
+    color: #b42318;
+}
+.chip-status.is-done {
+    background: #eceef2;
+    color: #475467;
+}
+
+@media (max-width: 520px) {
+    .losnt-toast {
+        right: 12px;
+        left: 12px;
+        bottom: 12px;
+        max-width: none;
+    }
+}

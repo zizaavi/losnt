@@ -1,0 +1,41 @@
+/* CAROUSEL POSKO */
+.band {
+    background: #f1ebe0;
+}
+.carousel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 26px;
+}
+.track {
+    display: flex;
+    flex: 1;
+    gap: 16px;
+    padding: 14px 4px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+.track::-webkit-scrollbar {
+    display: none;
+}
+.slide {
+    flex: 0 0 calc((100% - 32px) / 3);
+    scroll-snap-align: start;
+}
+.slide .btn {
+    margin-top: 12px;
+}
+.arrow {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+}
+.arrow:hover {
+    background: var(--blue-soft);
+}

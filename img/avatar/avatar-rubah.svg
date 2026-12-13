@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Rubah">
+<title>Rubah</title>
+<circle cx="60" cy="60" r="60" fill="#fbe6d2"/>
+<path d="M30 34 L48 52 L36 60 Z" fill="#d9692b"/><path d="M90 34 L72 52 L84 60 Z" fill="#d9692b"/>
+<path d="M28 56 C28 40 44 36 60 36 C76 36 92 40 92 56 C92 76 76 92 60 92 C44 92 28 76 28 56 Z" fill="#e57c3a"/>
+<path d="M36 64 C44 72 52 74 60 92 C68 74 76 72 84 64 C80 84 70 92 60 92 C50 92 40 84 36 64 Z" fill="#fbf3e8"/>
+<circle cx="47" cy="62" r="4" fill="#231f1e"/><circle cx="73" cy="62" r="4" fill="#231f1e"/><circle cx="48.3" cy="60.7" r="1.2" fill="#fff"/><circle cx="74.3" cy="60.7" r="1.2" fill="#fff"/><path d="M56 78 L64 78 L60 83 Z" fill="#231f1e"/>
+</svg>

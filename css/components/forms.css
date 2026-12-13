@@ -1,0 +1,37 @@
+/* FORM */
+.field {
+    margin-bottom: 12px;
+}
+.field label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+    font-weight: 600;
+}
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid transparent;
+    border-radius: 6px;
+    background: #f6efe2;
+    font-family: inherit;
+    font-size: 12px;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    outline: none;
+    background: white;
+    border-color: var(--blue);
+}
+.field textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+.row2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}

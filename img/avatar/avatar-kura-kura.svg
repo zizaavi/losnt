@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Kura-kura">
+<title>Kura-kura</title>
+<circle cx="60" cy="60" r="60" fill="#d9efe9"/>
+<ellipse cx="60" cy="74" rx="34" ry="24" fill="#6f9a5a"/>
+<path d="M60 52 L72 62 L68 78 L52 78 L48 62 Z" fill="#8fb874" stroke="#577a45" stroke-width="2"/>
+<path d="M48 62 L30 66 M72 62 L90 66 M52 78 L40 92 M68 78 L80 92" stroke="#577a45" stroke-width="2"/>
+<circle cx="60" cy="38" r="16" fill="#a8c98c"/><circle cx="54" cy="36" r="4" fill="#231f1e"/><circle cx="66" cy="36" r="4" fill="#231f1e"/><circle cx="55.3" cy="34.7" r="1.2" fill="#fff"/><circle cx="67.3" cy="34.7" r="1.2" fill="#fff"/><path d="M54 44 C57 47 63 47 66 44" stroke="#231f1e" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+</svg>

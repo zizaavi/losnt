@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Burung hantu">
+<title>Burung hantu</title>
+<circle cx="60" cy="60" r="60" fill="#e6e2f1"/>
+<path d="M34 40 L42 50 L36 52 Z M86 40 L78 50 L84 52 Z" fill="#6b5a7a"/>
+<path d="M34 50 C34 36 46 32 60 32 C74 32 86 36 86 50 L86 80 C86 92 74 98 60 98 C46 98 34 92 34 80 Z" fill="#7d6b8d"/>
+<path d="M44 80 C44 70 52 66 60 66 C68 66 76 70 76 80 C76 90 68 94 60 94 C52 94 44 90 44 80 Z" fill="#e9dff0"/>
+<circle cx="48" cy="54" r="11" fill="#fff"/><circle cx="72" cy="54" r="11" fill="#fff"/>
+<circle cx="48" cy="54" r="5" fill="#231f1e"/><circle cx="72" cy="54" r="5" fill="#231f1e"/><path d="M56 62 L64 62 L60 69 Z" fill="#e8a33d"/>
+</svg>

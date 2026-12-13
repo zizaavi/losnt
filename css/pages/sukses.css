@@ -1,0 +1,226 @@
+/* SUKSES.CSS : halaman konfirmasi sukses (sukses.html) & popup sukses (LosntSukses.popup) */
+
+/* ---------- Halaman ---------- */
+.sukses-wrap {
+    min-height: calc(100vh - 340px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 56px 0 72px;
+}
+
+.sukses-card {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 44px 32px 28px;
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+/* selotip di atas kartu */
+.sukses-card::before,
+.sukses-dialog::before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    left: 50%;
+    width: 112px;
+    height: 28px;
+    transform: translateX(-50%) rotate(-2deg);
+    background: var(--peach);
+    opacity: 0.95;
+    box-shadow: 0 1px 2px rgba(60, 45, 20, 0.12);
+}
+
+.sukses-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: var(--sage);
+    border: 2px solid #c9dec9;
+    display: grid;
+    place-items: center;
+    color: #275937;
+}
+.sukses-icon svg {
+    width: 26px;
+    height: 26px;
+}
+/* gambar centang digambar sekali saat halaman terbuka */
+.sukses-icon path {
+    stroke-dasharray: 26;
+    stroke-dashoffset: 26;
+    animation: sukses-draw 0.5s 0.15s ease-out forwards;
+}
+@keyframes sukses-draw {
+    to { stroke-dashoffset: 0; }
+}
+
+.sukses-card .badge-pill {
+    margin-bottom: 12px;
+}
+
+.sukses-title {
+    font-size: clamp(1.5rem, 4vw, 1.85rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--headings);
+    margin: 0 0 10px;
+}
+
+.sukses-desc {
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0 auto 22px;
+    max-width: 340px;
+}
+.sukses-desc strong {
+    color: var(--ink);
+}
+
+/* kotak ringkasan */
+.sukses-summary {
+    background: #f6f0e4;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 4px 16px;
+    margin: 0 0 22px;
+    text-align: left;
+}
+.sukses-summary div {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+}
+.sukses-summary div:last-child {
+    border-bottom: none;
+}
+.sukses-summary dt {
+    font-size: 12px;
+    color: var(--muted);
+}
+.sukses-summary dd {
+    margin: 0;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    text-align: right;
+}
+.sukses-summary .kode {
+    font-family: ui-monospace, "Courier New", monospace;
+    color: var(--blue);
+}
+.sukses-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--blue-soft);
+    color: var(--blue);
+    font-size: 11.5px;
+    font-weight: 600;
+}
+.sukses-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* tombol */
+.sukses-actions {
+    display: flex;
+    gap: 10px;
+}
+.sukses-actions a,
+.sukses-actions button {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #f3ece0;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+}
+.sukses-actions a:hover,
+.sukses-actions button:hover {
+    background: #ebe2d1;
+}
+.sukses-actions .utama {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+}
+.sukses-actions .utama:hover {
+    background: var(--ink-dark);
+}
+.sukses-actions a:focus-visible,
+.sukses-actions button:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+}
+
+/* ---------- Popup (dialog) ---------- */
+dialog.sukses-dialog {
+    position: fixed;
+    overflow: visible;
+    width: min(92vw, 380px);
+    padding: 40px 28px 24px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--paper);
+    color: var(--ink);
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+dialog.sukses-dialog::backdrop {
+    background: rgba(14, 21, 27, 0.5);
+}
+dialog.sukses-dialog[open] {
+    animation: sukses-pop 0.22s ease-out;
+}
+@keyframes sukses-pop {
+    from { opacity: 0; transform: translateY(10px) scale(0.97); }
+    to { opacity: 1; transform: none; }
+}
+.sukses-dialog .sukses-actions {
+    justify-content: center;
+}
+.sukses-dialog .sukses-actions button {
+    flex: 0 1 180px;
+}
+/* varian hapus: ikon abu-abu, bukan hijau */
+.sukses-icon.is-hapus {
+    background: #eceef2;
+    border-color: #d5d9e0;
+    color: #475467;
+}
+
+@media (max-width: 480px) {
+    .sukses-card { padding: 40px 20px 22px; }
+    .sukses-actions { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sukses-icon path { animation: none; stroke-dashoffset: 0; }
+    dialog.sukses-dialog[open] { animation: none; }
+}
